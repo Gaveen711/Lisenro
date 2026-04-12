@@ -8,8 +8,7 @@ const __dirname = dirname(__filename);
 import handlebars from 'vite-plugin-handlebars';
 
 export default defineConfig({
-  // Expose these environment variables to the browser so Vercel's Supabase Integration vars work natively
-  envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
+  envPrefix: ['VITE_'],
   plugins: [
     handlebars({
       partialDirectory: resolve(__dirname, 'src/partials'),
@@ -19,7 +18,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
-        admin: resolve(__dirname, 'admin.html')
       }
     }
   }
