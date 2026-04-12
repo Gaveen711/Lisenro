@@ -94,7 +94,7 @@ function renderCakes() {
         const staggerClass = `stagger-${Math.min(index + 1, 4)}`;
 
         return `
-            <div class="cake-card bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl cursor-pointer animate-fade-in-up ${staggerClass}">
+            <div onclick="openOrderModalWithCake('${cake.name.replace(/'/g, "\\'")}')" class="cake-card bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl cursor-pointer animate-fade-in-up ${staggerClass}">
                 <!-- Cake Image -->
                 <div class="h-72 overflow-hidden bg-sand">
                     <img 
@@ -117,10 +117,7 @@ function renderCakes() {
                     <!-- Price and Order Button -->
                     <div class="flex justify-between items-center">
                         <span class="text-2xl font-bold text-brown-400">${cake.price}</span>
-                        <button 
-                            onclick="openModal('orderModal')" 
-                            class="text-gold hover:text-brown-400 font-semibold flex items-center gap-2"
-                        >
+                        <button class="text-gold hover:text-brown-400 font-semibold flex items-center gap-2">
                             Order Now
                             <!-- Arrow Icon -->
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -259,7 +256,7 @@ Order Details:
 
         // Optional: Show success message
         // You can uncomment this to add a thank you message
-        // alert('Thank you! Your order form will open in your email client.');
+        alert('Thank you! Your order form will open in your email.');
     });
 }
 
@@ -311,7 +308,7 @@ ${formData.get('description')}
         this.reset();
 
         // Optional: Show success message
-        // alert('Thank you! Your custom request will open in your email client.');
+        alert('Thank you! Your custom request will open in your email.');
     });
 }
 
@@ -446,3 +443,25 @@ console.log('2. Edit CAKES array to add/remove/modify cakes');
 console.log('3. Replace image URLs with your own cake photos');
 console.log('4. Customize colors in tailwind.config.js');
 console.log('5. Deploy to Vercel or Netlify!');
+
+/* ============================================== */
+/* GLOBAL EXPORTS FOR ES MODULE */
+/* Expose functions to window so they can be called from HTML */
+/* ============================================== */
+window.openModal = openModal;
+window.closeModal = closeModal;
+
+/**
+ * Open order modal and pre-select a specific cake
+ * @param {string} cakeName - Name of the cake to select
+ */
+window.openOrderModalWithCake = function(cakeName) {
+    // Open the modal
+    openModal('orderModal');
+    
+    // Find the select element and set its value
+    const cakeSelect = document.querySelector('#orderForm select[name="cake"]');
+    if (cakeSelect) {
+        cakeSelect.value = cakeName;
+    }
+};
