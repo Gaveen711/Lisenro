@@ -31,7 +31,9 @@
   <link rel="stylesheet" href="src/style.css">
 </head>
 
-<body class="bg-cream overflow-x-hidden w-full selection:bg-gold selection:text-white">
+<body class="bg-[#0a0a0a] overflow-x-hidden w-full selection:bg-amber-500 selection:text-white relative">
+  <!-- Subtle Reactive Mouse Glow -->
+  <div id="cursor-glow" class="pointer-events-none fixed top-0 left-0 z-40 w-[600px] h-[600px] rounded-full bg-amber-500/10 blur-[120px] hidden md:block" style="transform: translate(-300px, -300px);"></div>
 
   {{> navbar }}
   {{> hero }}

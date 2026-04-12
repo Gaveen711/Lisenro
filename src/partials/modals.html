@@ -4,14 +4,14 @@
 
 <!-- ORDER MODAL -->
 <div id="orderModal" class="modal-overlay fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-5">
-  <div class="modal-content bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto modal-scroll"
+  <div class="modal-content bg-[#111] border border-white/10 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto modal-scroll"
     onclick="event.stopPropagation()">
     <div class="p-8 lg:p-10">
       <!-- Modal Header -->
       <div class="flex justify-between items-center mb-8">
-        <h3 class="text-3xl font-semibold text-brown-800">Order Your Cake</h3>
+        <h3 class="text-3xl font-semibold text-white">Order Your Cake</h3>
         <!-- Close button -->
-        <button onclick="closeModal('orderModal')" class="text-brown-700 hover:text-brown-900"
+        <button onclick="closeModal('orderModal')" class="text-zinc-400 hover:text-white"
           aria-label="Close modal">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -23,30 +23,30 @@
       <form id="orderForm" class="space-y-5">
         <!-- Customer Name -->
         <div>
-          <label class="block text-brown-800 font-semibold mb-2">Your Name *</label>
+          <label class="block text-white font-semibold mb-2">Your Name *</label>
           <input type="text" name="name" required
-            class="w-full px-4 py-3 border-2 border-sand rounded-lg focus:border-gold focus:outline-none">
+            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
         </div>
 
         <!-- Customer Email -->
         <div>
-          <label class="block text-brown-800 font-semibold mb-2">Email *</label>
+          <label class="block text-white font-semibold mb-2">Email *</label>
           <input type="email" name="email" required
-            class="w-full px-4 py-3 border-2 border-sand rounded-lg focus:border-gold focus:outline-none">
+            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
         </div>
 
         <!-- Customer Phone -->
         <div>
-          <label class="block text-brown-800 font-semibold mb-2">Phone Number *</label>
+          <label class="block text-white font-semibold mb-2">Phone Number *</label>
           <input type="tel" name="phone" required
-            class="w-full px-4 py-3 border-2 border-sand rounded-lg focus:border-gold focus:outline-none">
+            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
         </div>
 
         <!-- Cake Selection - filled by JavaScript -->
         <div>
-          <label class="block text-brown-800 font-semibold mb-2">Select Cake *</label>
+          <label class="block text-white font-semibold mb-2">Select Cake *</label>
           <select name="cake" required
-            class="w-full px-4 py-3 border-2 border-sand rounded-lg focus:border-gold focus:outline-none">
+            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
             <option value="">Choose a cake...</option>
             <!-- Options added by JavaScript -->
           </select>
@@ -54,9 +54,9 @@
 
         <!-- Size Selection -->
         <div>
-          <label class="block text-brown-800 font-semibold mb-2">Size *</label>
+          <label class="block text-white font-semibold mb-2">Size *</label>
           <select name="size" required
-            class="w-full px-4 py-3 border-2 border-sand rounded-lg focus:border-gold focus:outline-none">
+            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
             <option value="">Select size...</option>
             <option value="6 inch">6 inch</option>
             <option value="8 inch">8 inch</option>
@@ -66,21 +66,21 @@
 
         <!-- Delivery Date -->
         <div>
-          <label class="block text-brown-800 font-semibold mb-2">Delivery Date *</label>
+          <label class="block text-white font-semibold mb-2">Delivery Date *</label>
           <input type="date" name="deliveryDate" required
-            class="w-full px-4 py-3 border-2 border-sand rounded-lg focus:border-gold focus:outline-none">
+            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
         </div>
 
         <!-- Special Requests -->
         <div>
-          <label class="block text-brown-800 font-semibold mb-2">Special Requests</label>
+          <label class="block text-white font-semibold mb-2">Special Requests</label>
           <textarea name="message" rows="4" placeholder="Any special decorations, allergies, or requests..."
-            class="w-full px-4 py-3 border-2 border-sand rounded-lg focus:border-gold focus:outline-none"></textarea>
+            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none"></textarea>
         </div>
 
         <!-- Submit Button -->
         <button type="submit"
-          class="w-full bg-gradient-to-r from-gold to-brown-400 text-white px-8 py-4 rounded-lg font-semibold hover:shadow-xl transition-all">
+          class="w-full btn-primary w-full">
           Send Order via Whatsapp
         </button>
       </form>
@@ -90,14 +90,14 @@
 
 <!-- CUSTOM CAKE REQUEST MODAL -->
 <div id="customModal" class="modal-overlay fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-5">
-  <div class="modal-content bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto modal-scroll"
+  <div class="modal-content bg-[#111] border border-white/10 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto modal-scroll"
     onclick="event.stopPropagation()">
     <div class="p-8 lg:p-10">
       <!-- Modal Header -->
       <div class="flex justify-between items-center mb-8">
-        <h3 class="text-3xl font-semibold text-brown-800">Custom Cake Request</h3>
+        <h3 class="text-3xl font-semibold text-white">Custom Cake Request</h3>
         <!-- Close button -->
-        <button onclick="closeModal('customModal')" class="text-brown-700 hover:text-brown-900"
+        <button onclick="closeModal('customModal')" class="text-zinc-400 hover:text-white"
           aria-label="Close modal">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -109,81 +109,82 @@
       <form id="customForm" class="space-y-5">
         <!-- Customer Name -->
         <div>
-          <label class="block text-brown-800 font-semibold mb-2">Your Name *</label>
+          <label class="block text-white font-semibold mb-2">Your Name *</label>
           <input type="text" name="name" required
-            class="w-full px-4 py-3 border-2 border-sand rounded-lg focus:border-gold focus:outline-none">
+            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
         </div>
 
         <!-- Customer Email -->
         <div>
-          <label class="block text-brown-800 font-semibold mb-2">Email *</label>
+          <label class="block text-white font-semibold mb-2">Email *</label>
           <input type="email" name="email" required
-            class="w-full px-4 py-3 border-2 border-sand rounded-lg focus:border-gold focus:outline-none">
+            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
         </div>
 
         <!-- Customer Phone -->
         <div>
-          <label class="block text-brown-800 font-semibold mb-2">Phone Number *</label>
+          <label class="block text-white font-semibold mb-2">Phone Number *</label>
           <input type="tel" name="phone" required
-            class="w-full px-4 py-3 border-2 border-sand rounded-lg focus:border-gold focus:outline-none">
+            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
         </div>
 
         <!-- Occasion -->
         <div>
-          <label class="block text-brown-800 font-semibold mb-2">Occasion *</label>
+          <label class="block text-white font-semibold mb-2">Occasion *</label>
           <input type="text" name="occasion" required placeholder="e.g., Birthday, Wedding, Anniversary"
-            class="w-full px-4 py-3 border-2 border-sand rounded-lg focus:border-gold focus:outline-none">
+            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
         </div>
 
         <!-- Preferred Flavor -->
         <div>
-          <label class="block text-brown-800 font-semibold mb-2">Preferred Flavor</label>
+          <label class="block text-white font-semibold mb-2">Preferred Flavor</label>
           <input type="text" name="flavor" placeholder="e.g., Chocolate, Vanilla, Mixed"
-            class="w-full px-4 py-3 border-2 border-sand rounded-lg focus:border-gold focus:outline-none">
+            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
         </div>
 
         <!-- Size and Servings (2 columns on desktop) -->
         <div class="grid md:grid-cols-2 gap-5">
           <div>
-            <label class="block text-brown-800 font-semibold mb-2">Approximate Size</label>
+            <label class="block text-white font-semibold mb-2">Approximate Size</label>
             <input type="text" name="size" placeholder="e.g., 10 inch"
-              class="w-full px-4 py-3 border-2 border-sand rounded-lg focus:border-gold focus:outline-none">
+              class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
           </div>
           <div>
-            <label class="block text-brown-800 font-semibold mb-2">Servings</label>
+            <label class="block text-white font-semibold mb-2">Servings</label>
             <input type="text" name="servings" placeholder="e.g., 30 people"
-              class="w-full px-4 py-3 border-2 border-sand rounded-lg focus:border-gold focus:outline-none">
+              class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
           </div>
         </div>
 
         <!-- Budget -->
         <div>
-          <label class="block text-brown-800 font-semibold mb-2">Budget Range</label>
+          <label class="block text-white font-semibold mb-2">Budget Range</label>
           <input type="text" name="budget" placeholder="e.g., Rs. 5,000 - 7,000"
-            class="w-full px-4 py-3 border-2 border-sand rounded-lg focus:border-gold focus:outline-none">
+            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
         </div>
 
         <!-- Delivery Date -->
         <div>
-          <label class="block text-brown-800 font-semibold mb-2">Delivery Date *</label>
+          <label class="block text-white font-semibold mb-2">Delivery Date *</label>
           <input type="date" name="deliveryDate" required
-            class="w-full px-4 py-3 border-2 border-sand rounded-lg focus:border-gold focus:outline-none">
+            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
         </div>
 
         <!-- Vision Description -->
         <div>
-          <label class="block text-brown-800 font-semibold mb-2">Describe Your Vision *</label>
+          <label class="block text-white font-semibold mb-2">Describe Your Vision *</label>
           <textarea name="description" required rows="5"
             placeholder="Tell us about colors, themes, decorations, specific design elements you'd like..."
-            class="w-full px-4 py-3 border-2 border-sand rounded-lg focus:border-gold focus:outline-none"></textarea>
+            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none"></textarea>
         </div>
 
         <!-- Submit Button -->
         <button type="submit"
-          class="w-full bg-gradient-to-r from-gold to-brown-400 text-white px-8 py-4 rounded-lg font-semibold hover:shadow-xl transition-all">
+          class="w-full btn-primary w-full">
           Submit Custom Request
         </button>
       </form>
     </div>
   </div>
 </div>
+

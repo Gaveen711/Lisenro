@@ -122,9 +122,9 @@ function renderCakes() {
         const staggerClass = `stagger-${Math.min(index + 1, 4)}`;
 
         return `
-            <div onclick="openOrderModalWithCake('${cake.name.replace(/'/g, "\\'")}')" class="cake-card scroll-reveal bg-white rounded-2xl overflow-hidden shadow-lg border border-sand/10 hover:shadow-2xl hover:-translate-y-2 cursor-pointer transition-all duration-300 ${staggerClass}">
+            <div onclick="openOrderModalWithCake('${cake.name.replace(/'/g, "\\'")}')" class="cake-card scroll-reveal bg-[#111] rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-amber-500/50 hover:shadow-2xl hover:-translate-y-2 cursor-pointer transition-all duration-300 ${staggerClass}">
                 <!-- Cake Image -->
-                <div class="h-72 overflow-hidden bg-sand">
+                <div class="h-72 overflow-hidden bg-[#222]">
                     <img 
                         src="${cake.image}" 
                         alt="${cake.name}" 
@@ -137,14 +137,14 @@ function renderCakes() {
                 <!-- Cake Details -->
                 <div class="p-8">
                     <!-- Cake Name -->
-                    <h4 class="text-2xl font-semibold text-brown-800 mb-3">${cake.name}</h4>
+                    <h4 class="text-2xl font-semibold text-white mb-3">${cake.name}</h4>
                     
                     <!-- Cake Description -->
-                    <p class="text-brown-700 mb-4 leading-relaxed">${cake.description}</p>
+                    <p class="text-zinc-400 mb-4 leading-relaxed">${cake.description}</p>
                     
                     <!-- Price and Order Button -->
                     <div class="flex justify-between items-center">
-                        <span class="text-2xl font-bold text-brown-400">${cake.price}</span>
+                        <span class="text-2xl font-bold text-amber-500">${cake.price}</span>
                         <button class="btn-primary flex items-center gap-2 group text-sm px-6 py-3">
                             Order Now
                             <!-- Arrow Icon -->
@@ -406,10 +406,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize Intersection Observer for scroll animations
     setupScrollAnimations();
 
-    // Scroll-to-top button visibility
+    // Scroll-to-top button + WhatsApp FAB visibility
     const scrollTopBtn = document.getElementById('scroll-top-btn');
-    if (scrollTopBtn) {
-        window.addEventListener('scroll', () => {
+    const whatsappFab = document.getElementById('whatsapp-fab');
+    const heroSection = document.getElementById('hero');
+
+    window.addEventListener('scroll', () => {
+        const heroHeight = heroSection ? heroSection.offsetHeight : window.innerHeight;
+        const pastHero = window.scrollY > heroHeight * 0.85;
+
+        // Scroll-to-top: show after 300px
+        if (scrollTopBtn) {
             if (window.scrollY > 300) {
                 scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
                 scrollTopBtn.classList.add('opacity-100');
@@ -417,8 +424,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
                 scrollTopBtn.classList.remove('opacity-100');
             }
-        }, { passive: true });
-    }
+        }
+
+        // WhatsApp FAB: show only after hero is scrolled past
+        if (whatsappFab) {
+            if (pastHero) {
+                whatsappFab.classList.remove('opacity-0', 'pointer-events-none');
+                whatsappFab.classList.add('opacity-100');
+            } else {
+                whatsappFab.classList.add('opacity-0', 'pointer-events-none');
+                whatsappFab.classList.remove('opacity-100');
+            }
+        }
+    }, { passive: true });
 
     console.log('✅ All features initialized!');
 });
@@ -562,3 +580,14 @@ window.toggleMobileMenu = function () {
         icon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
     }
 };
+// Cursor Glow Logic
+document.addEventListener('DOMContentLoaded', () => {
+    const cursorGlow = document.getElementById('cursor-glow');
+    if (cursorGlow) {
+        window.addEventListener('mousemove', (e) => {
+            requestAnimationFrame(() => {
+                cursorGlow.style.transform = `translate(${e.clientX - 300}px, ${e.clientY - 300}px)`;
+            });
+        });
+    }
+});
