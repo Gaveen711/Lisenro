@@ -273,15 +273,12 @@ Order Details:
             
             if (error) {
                 console.error('Database Error:', error);
-                alert('We had trouble connecting to the database. Trying email window instead...');
-                window.location.href = `mailto:${BUSINESS_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+                alert('We had trouble saving to the database. Please check your connection or contact us directly.\nError Details: ' + error.message);
             } else {
                 alert('🎉 Order instantly sent to the bakery! We will review and contact you shortly.');
             }
         } else {
-            // Open email client with pre-filled information fallback
-            window.location.href = `mailto:${BUSINESS_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
-            alert('Opening your email client to send the automated order form.');
+            alert('Database connection is not configured. Please contact the administrator.');
         }
 
         // Close the modal
@@ -358,15 +355,12 @@ ${formData.get('description')}
             
             if (error) {
                 console.error('Database Error:', error);
-                alert('We had trouble connecting to the database. Trying email window instead...');
-                window.location.href = `mailto:${BUSINESS_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+                alert('We had trouble saving to the database. Please check your connection or contact us directly.\nError Details: ' + error.message);
             } else {
                 alert('🎉 Custom request securely sent! A master baker will review this and text you shortly.');
             }
         } else {
-             // Open email client with pre-filled information
-            window.location.href = `mailto:${BUSINESS_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
-            alert('Opening your email client to send the request format.');
+            alert('Database connection is not configured. Please contact the administrator.');
         }
 
         // Close the modal
