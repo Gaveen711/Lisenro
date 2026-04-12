@@ -5,7 +5,7 @@
 const BUSINESS_CONFIG = {
     name: "Sweet Delights",
     email: "orders@sweetdelights.lk",  // CHANGE THIS to your email
-    whatsapp: "+94771234567"            // CHANGE THIS to your WhatsApp number (include country code)
+    whatsapp: "+94764855711"            // CHANGE THIS to your WhatsApp number (include country code)
 };
 
 /* ============================================== */
@@ -437,12 +437,8 @@ function filterCakesByPrice(minPrice, maxPrice) {
 /* Helpful messages for developers */
 /* ============================================== */
 console.log('%c🎂 Sweet Delights Cake Shop', 'font-size: 20px; font-weight: bold; color: #d4a574;');
-console.log('%cTo customize this site:', 'font-size: 14px; color: #666;');
-console.log('1. Update BUSINESS_CONFIG with your email and WhatsApp');
-console.log('2. Edit CAKES array to add/remove/modify cakes');
-console.log('3. Replace image URLs with your own cake photos');
-console.log('4. Customize colors in tailwind.config.js');
-console.log('5. Deploy to Vercel or Netlify!');
+console.log('1. Deployed by skywalker.prod');
+
 
 /* ============================================== */
 /* GLOBAL EXPORTS FOR ES MODULE */
@@ -455,10 +451,10 @@ window.closeModal = closeModal;
  * Open order modal and pre-select a specific cake
  * @param {string} cakeName - Name of the cake to select
  */
-window.openOrderModalWithCake = function(cakeName) {
+window.openOrderModalWithCake = function (cakeName) {
     // Open the modal
     openModal('orderModal');
-    
+
     // Find the select element and set its value
     const cakeSelect = document.querySelector('#orderForm select[name="cake"]');
     if (cakeSelect) {
