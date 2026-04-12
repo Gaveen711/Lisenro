@@ -1,0 +1,237 @@
+/* ============================================== */
+/* TAILWIND CSS DIRECTIVES */
+/* These import Tailwind's utility classes */
+/* ============================================== */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================== */
+/* CUSTOM CSS LAYERS */
+/* Add your custom styles here */
+/* ============================================== */
+
+@layer base {
+
+    /* ================================ */
+    /* FONT FAMILIES */
+    /* Applied to body and headings */
+    /* ================================ */
+    body {
+        font-family: 'Crimson Pro', Georgia, serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: 'Lora', Georgia, serif;
+    }
+}
+
+@layer components {
+
+    /* ================================ */
+    /* CAKE CARD STYLES */
+    /* Hover effects for cake cards */
+    /* ================================ */
+    .cake-card {
+        /* Smooth transition for all properties */
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* When you hover over a cake card */
+    .cake-card:hover {
+        /* Moves card up slightly */
+        transform: translateY(-8px);
+    }
+
+    /* Image inside cake card */
+    .cake-card img {
+        transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* When hovering, image zooms in slightly */
+    .cake-card:hover img {
+        transform: scale(1.05);
+    }
+
+    /* ================================ */
+    /* MODAL STYLES */
+    /* Popup forms styling */
+    /* ================================ */
+
+    /* Dark background overlay */
+    .modal-overlay {
+        animation: fadeIn 0.3s ease-out;
+    }
+
+    /* Modal content box */
+    .modal-content {
+        animation: slideUp 0.3s ease-out;
+    }
+
+    /* Custom scrollbar for modal */
+    .modal-scroll::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .modal-scroll::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .modal-scroll::-webkit-scrollbar-thumb {
+        background: #d4c5b4;
+        /* Sand color */
+        border-radius: 4px;
+    }
+
+    /* Hide scrollbar in Firefox but keep functionality */
+    .modal-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: #d4c5b4 transparent;
+    }
+}
+
+@layer utilities {
+    /* ================================ */
+    /* CUSTOM ANIMATIONS */
+    /* Reusable animation classes */
+    /* ================================ */
+
+    /* Fade in from bottom animation */
+    .animate-fade-in-up {
+        animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    /* Floating effect (like WhatsApp button) */
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    /* Stagger delays for sequential animations */
+    .stagger-1 {
+        animation-delay: 0.1s;
+    }
+
+    .stagger-2 {
+        animation-delay: 0.2s;
+    }
+
+    .stagger-3 {
+        animation-delay: 0.3s;
+    }
+
+    .stagger-4 {
+        animation-delay: 0.4s;
+    }
+}
+
+/* ============================================== */
+/* KEYFRAME ANIMATIONS */
+/* Define the actual animation movements */
+/* ============================================== */
+
+/* Fade in from bottom animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+        /* Start 30px below */
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        /* End at normal position */
+    }
+}
+
+/* Simple fade in */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Slide up animation (for modals) */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+        /* Start 50px below */
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        /* End at normal position */
+    }
+}
+
+/* Floating up and down animation */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+        /* Starting position */
+    }
+
+    50% {
+        transform: translateY(-10px);
+        /* Move up 10px */
+    }
+}
+
+/* ============================================== */
+/* IMAGE LAZY LOADING EFFECT */
+/* Blur effect until image loads */
+/* ============================================== */
+img[loading="lazy"] {
+    filter: blur(5px);
+    transition: filter 0.3s;
+}
+
+img[loading="lazy"].loaded {
+    filter: blur(0);
+}
+
+/* ============================================== */
+/* RESPONSIVE UTILITIES */
+/* Extra responsive helpers */
+/* ============================================== */
+
+/* Hide on mobile, show on desktop */
+@media (max-width: 768px) {
+    .hide-mobile {
+        display: none;
+    }
+}
+
+/* Hide on desktop, show on mobile */
+@media (min-width: 769px) {
+    .hide-desktop {
+        display: none;
+    }
+}
+
+/* ============================================== */
+/* PRINT STYLES */
+/* When someone prints the page */
+/* ============================================== */
+@media print {
+
+    /* Hide navigation and buttons when printing */
+    nav,
+    .modal-overlay,
+    .fixed {
+        display: none;
+    }
+}
