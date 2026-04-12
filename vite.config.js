@@ -9,7 +9,7 @@ import handlebars from 'vite-plugin-handlebars';
 
 export default defineConfig({
   // Expose these environment variables to the browser so Vercel's Supabase Integration vars work natively
-  envPrefix: ['VITE_', 'SUPABASE_', 'NEXT_PUBLIC_'],
+  envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
   plugins: [
     handlebars({
       partialDirectory: resolve(__dirname, 'src/partials'),

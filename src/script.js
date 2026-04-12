@@ -1,7 +1,6 @@
 /* ============================================== */
-/* DATABASE CLIENT */
+/* NO DATABASE - ORDERS VIA WHATSAPP / EMAIL */
 /* ============================================== */
-import { supabase } from './supabaseClient.js';
 
 /* ============================================== */
 /* BUSINESS CONFIGURATION */
@@ -9,7 +8,7 @@ import { supabase } from './supabaseClient.js';
 /* ============================================== */
 const BUSINESS_CONFIG = {
     name: "Lisenro",
-    email: "orders@sweetdelights.lk",  // CHANGE THIS to your email
+    email: "[jacksparrow55711@gmail.com]",  // CHANGE THIS to your email
     whatsapp: "+94764855711"            // CHANGE THIS to your WhatsApp number (include country code)
 };
 
@@ -174,6 +173,9 @@ function populateCakeDropdown() {
     // Get the dropdown element
     const cakeSelect = document.querySelector('#orderForm select[name="cake"]');
 
+    // Guard: modal may not be in DOM yet
+    if (!cakeSelect) return;
+
     // Create options for each cake
     const optionsHTML = CAKES.map(cake =>
         `<option value="${cake.name}">${cake.name}</option>`
@@ -243,158 +245,86 @@ function setupModalClickOutside() {
 
 /**
  * Handle Order Form Submission
- * Sends order to Supabase or opens email with order details
+ * Sends order via WhatsApp message
  */
 function setupOrderForm() {
     const orderForm = document.getElementById('orderForm');
 
-    orderForm.addEventListener('submit', async function (event) {
+    orderForm.addEventListener('submit', function (event) {
         // Prevent default form submission
         event.preventDefault();
 
         // Get form data
         const formData = new FormData(this);
 
-        // Create email body with all order details
-        const emailBody = `
-New Cake Order!
+        // Build WhatsApp message
+        const message = [
+            '🎂 *New Cake Order!*',
+            '',
+            '*Customer Details:*',
+            `Name: ${formData.get('name')}`,
+            `Email: ${formData.get('email')}`,
+            `Phone: ${formData.get('phone')}`,
+            '',
+            '*Order Details:*',
+            `Cake: ${formData.get('cake')}`,
+            `Size: ${formData.get('size')}`,
+            `Delivery Date: ${formData.get('deliveryDate')}`,
+            `Special Requests: ${formData.get('message') || 'None'}`
+        ].join('\n');
 
-Customer Details:
-- Name: ${formData.get('name')}
-- Email: ${formData.get('email')}
-- Phone: ${formData.get('phone')}
+        // Open WhatsApp with pre-filled message
+        const whatsappUrl = `https://wa.me/${BUSINESS_CONFIG.whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, '_blank');
 
-Order Details:
-- Cake: ${formData.get('cake')}
-- Size: ${formData.get('size')}
-- Delivery Date: ${formData.get('deliveryDate')}
-- Special Requests: ${formData.get('message') || 'None'}
-        `.trim();
-
-        // Create email subject
-        const subject = `New Cake Order - ${formData.get('cake')}`;
-
-        // Disable button while processing
-        const submitBtn = this.querySelector('button[type="submit"]');
-        const originalText = submitBtn.innerText;
-        submitBtn.innerText = 'Processing...';
-        submitBtn.disabled = true;
-
-        if (supabase) {
-            // Save to Supabase
-            const { error } = await supabase
-                .from('orders')
-                .insert([{
-                    customer_name: formData.get('name'),
-                    customer_email: formData.get('email'),
-                    customer_phone: formData.get('phone'),
-                    cake_name: formData.get('cake'),
-                    size: formData.get('size'),
-                    delivery_date: formData.get('deliveryDate'),
-                    special_requests: formData.get('message'),
-                    status: 'Pending'
-                }]);
-
-            if (error) {
-                console.error('Database Error:', error);
-                alert('We had trouble saving to the database. Please check your connection or contact us directly.\nError Details: ' + error.message);
-            } else {
-                alert('🎉 Order instantly sent to the bakery! We will review and contact you shortly.');
-            }
-        } else {
-            alert('Database connection is not configured. Please contact the administrator.');
-        }
-
-        // Close the modal
+        // Close the modal and reset form
         closeModal('orderModal');
-
-        // Reset the form
         this.reset();
-
-        submitBtn.innerText = originalText;
-        submitBtn.disabled = false;
     });
 }
 
 /**
  * Handle Custom Cake Form Submission
- * Sends request to Supabase or opens email
+ * Sends request via WhatsApp message
  */
 function setupCustomForm() {
     const customForm = document.getElementById('customForm');
 
-    customForm.addEventListener('submit', async function (event) {
+    customForm.addEventListener('submit', function (event) {
         // Prevent default form submission
         event.preventDefault();
 
         // Get form data
         const formData = new FormData(this);
 
-        // Create email body with all custom cake details
-        const emailBody = `
-Custom Cake Request!
+        // Build WhatsApp message
+        const message = [
+            '🎨 *Custom Cake Request!*',
+            '',
+            '*Customer Details:*',
+            `Name: ${formData.get('name')}`,
+            `Email: ${formData.get('email')}`,
+            `Phone: ${formData.get('phone')}`,
+            '',
+            '*Cake Requirements:*',
+            `Occasion: ${formData.get('occasion')}`,
+            `Preferred Flavor: ${formData.get('flavor') || 'Not specified'}`,
+            `Size: ${formData.get('size') || 'Not specified'}`,
+            `Servings: ${formData.get('servings') || 'Not specified'}`,
+            `Budget: ${formData.get('budget') || 'Not specified'}`,
+            `Delivery Date: ${formData.get('deliveryDate')}`,
+            '',
+            '*Description:*',
+            formData.get('description')
+        ].join('\n');
 
-Customer Details:
-- Name: ${formData.get('name')}
-- Email: ${formData.get('email')}
-- Phone: ${formData.get('phone')}
+        // Open WhatsApp with pre-filled message
+        const whatsappUrl = `https://wa.me/${BUSINESS_CONFIG.whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, '_blank');
 
-Cake Requirements:
-- Occasion: ${formData.get('occasion')}
-- Preferred Flavor: ${formData.get('flavor') || 'Not specified'}
-- Size: ${formData.get('size') || 'Not specified'}
-- Servings: ${formData.get('servings') || 'Not specified'}
-- Budget: ${formData.get('budget') || 'Not specified'}
-- Delivery Date: ${formData.get('deliveryDate')}
-
-Description:
-${formData.get('description')}
-        `.trim();
-
-        // Create email subject
-        const subject = `Custom Cake Request - ${formData.get('occasion')}`;
-
-        const submitBtn = this.querySelector('button[type="submit"]');
-        const originalText = submitBtn.innerText;
-        submitBtn.innerText = 'Processing...';
-        submitBtn.disabled = true;
-
-        if (supabase) {
-            // Save to Supabase
-            const { error } = await supabase
-                .from('custom_requests')
-                .insert([{
-                    customer_name: formData.get('name'),
-                    customer_email: formData.get('email'),
-                    customer_phone: formData.get('phone'),
-                    occasion: formData.get('occasion'),
-                    preferred_flavor: formData.get('flavor'),
-                    approx_size: formData.get('size'),
-                    servings: formData.get('servings'),
-                    budget: formData.get('budget'),
-                    delivery_date: formData.get('deliveryDate'),
-                    description: formData.get('description'),
-                    status: 'Pending'
-                }]);
-
-            if (error) {
-                console.error('Database Error:', error);
-                alert('We had trouble saving to the database. Please check your connection or contact us directly.\nError Details: ' + error.message);
-            } else {
-                alert('🎉 Custom request securely sent! A master baker will review this and text you shortly.');
-            }
-        } else {
-            alert('Database connection is not configured. Please contact the administrator.');
-        }
-
-        // Close the modal
+        // Close the modal and reset form
         closeModal('customModal');
-
-        // Reset the form
         this.reset();
-
-        submitBtn.innerText = originalText;
-        submitBtn.disabled = false;
     });
 }
 
@@ -448,34 +378,36 @@ function setupSmoothScrolling() {
 /* INITIALIZE EVERYTHING */
 /* This runs when the page loads */
 /* ============================================== */
-console.log('🎂 Sweet Delights website loaded!');
+document.addEventListener('DOMContentLoaded', () => {
+    console.log('🎂 Sweet Delights website loaded!');
 
-// Force page to always start at the top on refresh
-if ('scrollRestoration' in history) {
-    history.scrollRestoration = 'manual';
-}
-window.scrollTo(0, 0);
+    // Force page to always start at the top on refresh
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
 
-// Render all cakes on the page
-renderCakes();
+    // Render all cakes on the page
+    renderCakes();
 
-// Setup modal click-outside-to-close
-setupModalClickOutside();
+    // Setup modal click-outside-to-close
+    setupModalClickOutside();
 
-// Setup form submissions
-setupOrderForm();
-setupCustomForm();
+    // Setup form submissions
+    setupOrderForm();
+    setupCustomForm();
 
-// Setup date validation
-setupDateValidation();
+    // Setup date validation
+    setupDateValidation();
 
-// Setup smooth scrolling
-setupSmoothScrolling();
+    // Setup smooth scrolling
+    setupSmoothScrolling();
 
-// Initialize Intersection Observer for scroll animations
-setupScrollAnimations();
+    // Initialize Intersection Observer for scroll animations
+    setupScrollAnimations();
 
-console.log('✅ All features initialized!');
+    console.log('✅ All features initialized!');
+});
 
 /* ============================================== */
 /* NATIVE SCROLL ANIMATIONS */
