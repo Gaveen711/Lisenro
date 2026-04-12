@@ -1,30 +1,151 @@
-<!-- ============================================== -->
-<!-- HERO SECTION (Main banner at top) -->
-<!-- ============================================== -->
-<section class="relative bg-gradient-to-br from-brown-50 to-sand py-24 lg:py-32 overflow-hidden">
-  <!-- Decorative floating background element -->
-  <div class="absolute top-1/4 left-1/10 w-72 h-72 bg-gold/10 rounded-full blur-3xl animate-float"></div>
+<section id="hero"
+  class="relative w-full h-screen flex items-center justify-center bg-[#000] overflow-hidden cursor-default">
 
-  <div class="container mx-auto px-6 text-center relative z-10">
-    <!-- MAIN HEADING -->
-    <h2 class="text-6xl lg:text-7xl font-bold text-brown-800 mb-6 tracking-wide drop-shadow-sm animate-hero-text">
-      Sweet Delights
-    </h2>
+  <div class="absolute inset-0 z-0 pointer-events-none">
+    <div class="absolute inset-0 opacity-60">
+      <div id="blob-1"
+        class="absolute top-[-20%] left-[-10%] w-[80vw] h-[80vw] bg-amber-600 rounded-full mix-blend-screen filter blur-[140px] transition-transform duration-[1200ms] ease-out">
+      </div>
 
-    <!-- TAGLINE -->
-    <p class="text-2xl text-brown-700 mb-10 font-light tracking-wide animate-hero-text stagger-1">
-      Handcrafted cakes made with love
-    </p>
+      <div id="blob-2"
+        class="absolute bottom-[-20%] right-[-10%] w-[70vw] h-[70vw] bg-orange-900 rounded-full mix-blend-screen filter blur-[140px] transition-transform duration-[1500ms] ease-out">
+      </div>
 
-    <!-- CALL TO ACTION BUTTONS -->
-    <div class="flex gap-5 justify-center flex-wrap">
-      <button onclick="openModal('orderModal')" class="btn-primary animate-hero-btn">
-        Order Now
-      </button>
+      <div id="cursor-glow"
+        class="absolute top-0 left-0 w-[50vw] h-[50vw] bg-white/10 rounded-full -translate-x-1/2 -translate-y-1/2 filter blur-[120px] pointer-events-none transition-opacity duration-700 opacity-0">
+      </div>
+    </div>
 
-      <button onclick="openModal('customModal')" class="btn-secondary animate-hero-btn">
-        Custom Cake Request
-      </button>
+    <div class="absolute inset-0 opacity-[0.05] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"></div>
+  </div>
+
+  <div class="container mx-auto px-6 relative z-10">
+    <div class="flex flex-col items-center text-center">
+
+      <span
+        class="inline-block text-amber-500 font-medium tracking-[0.4em] uppercase text-xs md:text-sm mb-6 opacity-0 animate-fade-in-up">
+        The Art of Baking
+      </span>
+
+      <h1
+        class="text-7xl md:text-[140px] font-bold text-white tracking-tighter leading-[0.85] mb-10 opacity-0 animate-fade-in-up-delay-1">
+        Sweet <br> Delights.
+      </h1>
+
+      <p
+        class="max-w-xl mx-auto text-lg md:text-2xl text-zinc-400 font-light leading-relaxed mb-12 opacity-0 animate-fade-in-up-delay-2">
+        Handcrafted elegance. Designed for the palate, <br class="hidden md:block"> refined for the most exclusive
+        moments.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-8 justify-center items-center opacity-0 animate-fade-in-up-delay-3">
+        <button onclick="openModal('orderModal')"
+          class="px-10 py-4 bg-white text-black rounded-full font-bold text-lg hover:bg-zinc-200 transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-2xl shadow-white/10">
+          Order Now
+        </button>
+
+        <button onclick="openModal('customModal')"
+          class="group text-white text-lg font-medium flex items-center gap-2 hover:text-amber-400 transition-colors">
+          Custom Cake Orders
+          <span class="transition-transform group-hover:translate-x-2">→</span>
+        </button>
+      </div>
     </div>
   </div>
+
+  <div class="absolute bottom-10 left-1/2 -translate-x-1/2 opacity-30">
+    <div class="w-[1px] h-16 bg-gradient-to-b from-white to-transparent origin-top animate-scroll-line"></div>
+  </div>
 </section>
+
+<style>
+  /* Entrance Animations with Apple's Cubic-Bezier */
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(60px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scroll-line {
+    0% {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+
+    50% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+
+    51% {
+      transform: scaleY(1);
+      transform-origin: bottom;
+    }
+
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-fade-in-up-delay-1 {
+    animation: fade-in-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+  }
+
+  .animate-fade-in-up-delay-2 {
+    animation: fade-in-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  }
+
+  .animate-fade-in-up-delay-3 {
+    animation: fade-in-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+  }
+
+  .animate-scroll-line {
+    animation: scroll-line 3s infinite cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  /* Smooth scroll for the whole page */
+  html {
+    scroll-behavior: smooth;
+  }
+</style>
+
+<script>
+  const heroSection = document.getElementById('hero');
+  const b1 = document.getElementById('blob-1');
+  const b2 = document.getElementById('blob-2');
+  const spotlight = document.getElementById('cursor-glow');
+
+  heroSection.addEventListener('mousemove', (e) => {
+    const { clientX, clientY } = e;
+
+    // Normalize coordinates from -0.5 to 0.5
+    const moveX = (clientX / window.innerWidth) - 0.5;
+    const moveY = (clientY / window.innerHeight) - 0.5;
+
+    // Apply smooth parallax movement to background blobs
+    b1.style.transform = `translate(${moveX * 60}px, ${moveY * 60}px)`;
+    b2.style.transform = `translate(${moveX * -90}px, ${moveY * -90}px)`;
+
+    // Position the spotlight
+    spotlight.style.opacity = "1";
+    spotlight.style.left = `${clientX}px`;
+    spotlight.style.top = `${clientY}px`;
+  });
+
+  heroSection.addEventListener('mouseleave', () => {
+    b1.style.transform = `translate(0, 0)`;
+    b2.style.transform = `translate(0, 0)`;
+    spotlight.style.opacity = "0";
+  });
+</script>

@@ -34,7 +34,7 @@ const CAKES = [
         description: "Light vanilla sponge with fresh cream and seasonal berries",
         price: "Rs. 3,200",  // EDIT PRICE HERE
         sizes: ["6 inch", "8 inch", "10 inch"],
-        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&q=80&auto=format"
+        image: "/images/chocolate-cake.jpg"
     },
     {
         id: 3,
@@ -67,7 +67,31 @@ const CAKES = [
         price: "Rs. 4,200",  // EDIT PRICE HERE
         sizes: ["8 inch", "10 inch"],
         image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=800&q=80&auto=format"
-    }
+    },
+    {
+        id: 7,
+        name: "Triple Berry Delight",
+        description: "White cake layered with strawberry, raspberry, and blueberry compote",
+        price: "Rs. 4,200",  // EDIT PRICE HERE
+        sizes: ["8 inch", "10 inch"],
+        image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=800&q=80&auto=format"
+    },
+    {
+        id: 8,
+        name: "Triple Berry Delight",
+        description: "White cake layered with strawberry, raspberry, and blueberry compote",
+        price: "Rs. 4,200",  // EDIT PRICE HERE
+        sizes: ["8 inch", "10 inch"],
+        image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=800&q=80&auto=format"
+    },
+    {
+        id: 9,
+        name: "Triple Berry Delight",
+        description: "White cake layered with strawberry, raspberry, and blueberry compote",
+        price: "Rs. 4,200",  // EDIT PRICE HERE
+        sizes: ["8 inch", "10 inch"],
+        image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=800&q=80&auto=format"
+    },
 
     // TO ADD MORE CAKES:
     // Copy the block above and paste here, then edit the details
@@ -426,6 +450,12 @@ function setupSmoothScrolling() {
 /* ============================================== */
 console.log('🎂 Sweet Delights website loaded!');
 
+// Force page to always start at the top on refresh
+if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+}
+window.scrollTo(0, 0);
+
 // Render all cakes on the page
 renderCakes();
 
@@ -554,34 +584,34 @@ window.openOrderModalWithCake = function (cakeName) {
 window.toggleMobileMenu = function () {
     const menu = document.getElementById('mobile-menu');
     const icon = document.getElementById('mobile-menu-icon');
-    
+
     // Check if menu is currently open
     const isOpen = !menu.classList.contains('hidden') && !menu.classList.contains('opacity-0');
-    
+
     if (isOpen) {
         // Close menu
         menu.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
         menu.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
-        
+
         // Wait for animation to finish before truly hiding it (for accessibility)
         setTimeout(() => {
             menu.classList.remove('flex');
             menu.classList.add('hidden');
         }, 300);
-        
+
         // Change icon back to hamburger
         icon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
     } else {
         // Open menu
         menu.classList.remove('hidden');
         menu.classList.add('flex');
-        
+
         // Use a tiny timeout to allow display:flex to apply before animating opacity/transform
         setTimeout(() => {
             menu.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
             menu.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
         }, 10);
-        
+
         // Change icon to X (close)
         icon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
     }
