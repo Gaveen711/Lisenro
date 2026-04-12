@@ -1,0 +1,19 @@
+{
+  "name": "lisenro",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "vercel": "^50.44.0",
+    "vite": "^8.0.8"
+  }
+}
