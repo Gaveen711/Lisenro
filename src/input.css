@@ -33,7 +33,7 @@
 /* Reusable component styles */
 /* ============================================== */
 @layer components {
-    /* Button styles */
+    /* Premium Button styles */
     .btn-primary {
         @apply bg-gradient-to-r from-gold to-brown-400 text-white px-8 py-4 rounded-lg font-semibold hover:shadow-xl transition-all hover:-translate-y-1;
     }
@@ -44,7 +44,16 @@
     
     /* Form input styles */
     .input-field {
-        @apply w-full px-4 py-3 border-2 border-sand rounded-lg focus:border-gold focus:outline-none;
+        @apply w-full px-4 py-3 border-2 border-sand rounded-lg focus:border-gold focus:outline-none transition-all;
+    }
+
+    /* Premium Glass/Box abstractions */
+    .premium-glass {
+        @apply bg-cream/80 backdrop-blur-lg shadow-xl border border-white/40;
+    }
+
+    .trust-box {
+        @apply bg-white p-10 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 border border-sand/30;
     }
 }
 

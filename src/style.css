@@ -12,26 +12,39 @@
 /* ============================================== */
 
 @layer base {
-
-    /* ================================ */
-    /* FONT FAMILIES */
-    /* Applied to body and headings */
-    /* ================================ */
+    /* Set default fonts for body and headings */
     body {
-        font-family: 'Crimson Pro', Georgia, serif;
+        @apply font-body text-brown-800;
     }
-
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-        font-family: 'Lora', Georgia, serif;
+    
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-serif;
     }
 }
 
 @layer components {
+    /* Premium Button styles */
+    .btn-primary {
+        @apply bg-gradient-to-r from-gold to-brown-400 text-white px-8 py-4 rounded-lg font-semibold hover:shadow-xl transition-all hover:-translate-y-1;
+    }
+    
+    .btn-secondary {
+        @apply bg-white text-brown-400 border-2 border-gold px-8 py-4 rounded-lg font-semibold hover:bg-cream transition-all hover:-translate-y-1;
+    }
+    
+    /* Form input styles */
+    .input-field {
+        @apply w-full px-4 py-3 border-2 border-sand rounded-lg focus:border-gold focus:outline-none transition-all;
+    }
+
+    /* Premium Glass/Box abstractions */
+    .premium-glass {
+        @apply bg-cream/80 backdrop-blur-lg shadow-xl border border-white/40;
+    }
+
+    .trust-box {
+        @apply bg-white p-10 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 border border-sand/30;
+    }
 
     /* ================================ */
     /* CAKE CARD STYLES */
@@ -95,101 +108,6 @@
     }
 }
 
-@layer utilities {
-    /* ================================ */
-    /* CUSTOM ANIMATIONS */
-    /* Reusable animation classes */
-    /* ================================ */
-
-    /* Fade in from bottom animation */
-    .animate-fade-in-up {
-        animation: fadeInUp 0.8s ease-out forwards;
-    }
-
-    /* Floating effect (like WhatsApp button) */
-    .animate-float {
-        animation: float 6s ease-in-out infinite;
-    }
-
-    /* Stagger delays for sequential animations */
-    .stagger-1 {
-        animation-delay: 0.1s;
-    }
-
-    .stagger-2 {
-        animation-delay: 0.2s;
-    }
-
-    .stagger-3 {
-        animation-delay: 0.3s;
-    }
-
-    .stagger-4 {
-        animation-delay: 0.4s;
-    }
-}
-
-/* ============================================== */
-/* KEYFRAME ANIMATIONS */
-/* Define the actual animation movements */
-/* ============================================== */
-
-/* Fade in from bottom animation */
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-        /* Start 30px below */
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-        /* End at normal position */
-    }
-}
-
-/* Simple fade in */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-/* Slide up animation (for modals) */
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(50px);
-        /* Start 50px below */
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-        /* End at normal position */
-    }
-}
-
-/* Floating up and down animation */
-@keyframes float {
-
-    0%,
-    100% {
-        transform: translateY(0px);
-        /* Starting position */
-    }
-
-    50% {
-        transform: translateY(-10px);
-        /* Move up 10px */
-    }
-}
-
 /* ============================================== */
 /* IMAGE LAZY LOADING EFFECT */
 /* Blur effect until image loads */
@@ -204,11 +122,67 @@ img[loading="lazy"].loaded {
 }
 
 /* ============================================== */
-/* RESPONSIVE UTILITIES */
-/* Extra responsive helpers */
+/* RESPONSIVE UTILITIES & BULLETPROOF ANIMATIONS */
 /* ============================================== */
 
-/* Hide on mobile, show on desktop */
+@layer utilities {
+    /* Smooth Apple-like fade in */
+    .animate-hero-text {
+        animation: premiumFadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        opacity: 0;
+    }
+    
+    .animate-hero-btn {
+        animation: premiumFadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        opacity: 0;
+        animation-delay: 0.3s;
+    }
+
+    .animate-fade-in-up {
+        animation: premiumFadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        opacity: 0;
+    }
+
+    /* Staggered delays */
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+
+    /* Floating background object */
+    .animate-float {
+        animation: floatObject 8s ease-in-out infinite;
+    }
+
+    /* CSS-based Scroll Reveal Engine (Apple-like) */
+    .scroll-reveal {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .scroll-reveal.in-view {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes premiumFadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatObject {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+}
+
 @media (max-width: 768px) {
     .hide-mobile {
         display: none;

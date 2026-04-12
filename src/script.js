@@ -8,7 +8,7 @@ import { supabase } from './supabaseClient.js';
 /* UPDATE YOUR BUSINESS INFO HERE */
 /* ============================================== */
 const BUSINESS_CONFIG = {
-    name: "Sweet Delights",
+    name: "Lisenro",
     email: "orders@sweetdelights.lk",  // CHANGE THIS to your email
     whatsapp: "+94764855711"            // CHANGE THIS to your WhatsApp number (include country code)
 };
@@ -34,7 +34,7 @@ const CAKES = [
         description: "Light vanilla sponge with fresh cream and seasonal berries",
         price: "Rs. 3,200",  // EDIT PRICE HERE
         sizes: ["6 inch", "8 inch", "10 inch"],
-        image: "https://images.unsplash.com/photo-1588195538326-c5b1e5b80a1b?w=800&q=80&auto=format"
+        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&q=80&auto=format"
     },
     {
         id: 3,
@@ -99,7 +99,7 @@ function renderCakes() {
         const staggerClass = `stagger-${Math.min(index + 1, 4)}`;
 
         return `
-            <div onclick="openOrderModalWithCake('${cake.name.replace(/'/g, "\\'")}')" class="cake-card bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl cursor-pointer animate-fade-in-up ${staggerClass}">
+            <div onclick="openOrderModalWithCake('${cake.name.replace(/'/g, "\\'")}')" class="cake-card scroll-reveal bg-white rounded-2xl overflow-hidden shadow-lg border border-sand/10 hover:shadow-2xl hover:-translate-y-2 cursor-pointer transition-all duration-300 ${staggerClass}">
                 <!-- Cake Image -->
                 <div class="h-72 overflow-hidden bg-sand">
                     <img 
@@ -122,10 +122,10 @@ function renderCakes() {
                     <!-- Price and Order Button -->
                     <div class="flex justify-between items-center">
                         <span class="text-2xl font-bold text-brown-400">${cake.price}</span>
-                        <button class="text-gold hover:text-brown-400 font-semibold flex items-center gap-2">
+                        <button class="btn-primary flex items-center gap-2 group text-sm px-6 py-3">
                             Order Now
                             <!-- Arrow Icon -->
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                             </svg>
                         </button>
@@ -249,7 +249,7 @@ Order Details:
 
         // Create email subject
         const subject = `New Cake Order - ${formData.get('cake')}`;
-        
+
         // Disable button while processing
         const submitBtn = this.querySelector('button[type="submit"]');
         const originalText = submitBtn.innerText;
@@ -270,7 +270,7 @@ Order Details:
                     special_requests: formData.get('message'),
                     status: 'Pending'
                 }]);
-            
+
             if (error) {
                 console.error('Database Error:', error);
                 alert('We had trouble saving to the database. Please check your connection or contact us directly.\nError Details: ' + error.message);
@@ -286,7 +286,7 @@ Order Details:
 
         // Reset the form
         this.reset();
-        
+
         submitBtn.innerText = originalText;
         submitBtn.disabled = false;
     });
@@ -352,7 +352,7 @@ ${formData.get('description')}
                     description: formData.get('description'),
                     status: 'Pending'
                 }]);
-            
+
             if (error) {
                 console.error('Database Error:', error);
                 alert('We had trouble saving to the database. Please check your connection or contact us directly.\nError Details: ' + error.message);
@@ -368,7 +368,7 @@ ${formData.get('description')}
 
         // Reset the form
         this.reset();
-        
+
         submitBtn.innerText = originalText;
         submitBtn.disabled = false;
     });
@@ -424,27 +424,51 @@ function setupSmoothScrolling() {
 /* INITIALIZE EVERYTHING */
 /* This runs when the page loads */
 /* ============================================== */
-document.addEventListener('DOMContentLoaded', function () {
-    console.log('🎂 Sweet Delights website loaded!');
+console.log('🎂 Sweet Delights website loaded!');
 
-    // Render all cakes on the page
-    renderCakes();
+// Render all cakes on the page
+renderCakes();
 
-    // Setup modal click-outside-to-close
-    setupModalClickOutside();
+// Setup modal click-outside-to-close
+setupModalClickOutside();
 
-    // Setup form submissions
-    setupOrderForm();
-    setupCustomForm();
+// Setup form submissions
+setupOrderForm();
+setupCustomForm();
 
-    // Setup date validation
-    setupDateValidation();
+// Setup date validation
+setupDateValidation();
 
-    // Setup smooth scrolling
-    setupSmoothScrolling();
+// Setup smooth scrolling
+setupSmoothScrolling();
 
-    console.log('✅ All features initialized!');
-});
+// Initialize Intersection Observer for scroll animations
+setupScrollAnimations();
+
+console.log('✅ All features initialized!');
+
+/* ============================================== */
+/* NATIVE SCROLL ANIMATIONS */
+/* Beautiful Apple-like reveals with no library */
+/* ============================================== */
+function setupScrollAnimations() {
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15
+    };
+
+    const scrollObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+            }
+        });
+    }, observerOptions);
+
+    const revealElements = document.querySelectorAll('.scroll-reveal');
+    revealElements.forEach(el => scrollObserver.observe(el));
+}
 
 /* ============================================== */
 /* UTILITY FUNCTIONS */
@@ -521,5 +545,44 @@ window.openOrderModalWithCake = function (cakeName) {
     const cakeSelect = document.querySelector('#orderForm select[name="cake"]');
     if (cakeSelect) {
         cakeSelect.value = cakeName;
+    }
+};
+
+/**
+ * Toggle the mobile navigation dropdown menu
+ */
+window.toggleMobileMenu = function () {
+    const menu = document.getElementById('mobile-menu');
+    const icon = document.getElementById('mobile-menu-icon');
+    
+    // Check if menu is currently open
+    const isOpen = !menu.classList.contains('hidden') && !menu.classList.contains('opacity-0');
+    
+    if (isOpen) {
+        // Close menu
+        menu.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+        menu.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+        
+        // Wait for animation to finish before truly hiding it (for accessibility)
+        setTimeout(() => {
+            menu.classList.remove('flex');
+            menu.classList.add('hidden');
+        }, 300);
+        
+        // Change icon back to hamburger
+        icon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+    } else {
+        // Open menu
+        menu.classList.remove('hidden');
+        menu.classList.add('flex');
+        
+        // Use a tiny timeout to allow display:flex to apply before animating opacity/transform
+        setTimeout(() => {
+            menu.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+            menu.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+        }, 10);
+        
+        // Change icon to X (close)
+        icon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
     }
 };
