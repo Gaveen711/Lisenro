@@ -406,6 +406,20 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize Intersection Observer for scroll animations
     setupScrollAnimations();
 
+    // Scroll-to-top button visibility
+    const scrollTopBtn = document.getElementById('scroll-top-btn');
+    if (scrollTopBtn) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+                scrollTopBtn.classList.add('opacity-100');
+            } else {
+                scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
+                scrollTopBtn.classList.remove('opacity-100');
+            }
+        }, { passive: true });
+    }
+
     console.log('✅ All features initialized!');
 });
 
