@@ -17,6 +17,10 @@ export default {
           800: '#4a3222',
           900: '#362316',
         }
+      },
+      fontFamily: {
+        body: ['"Crimson Pro"', 'Georgia', 'serif'],
+        serif: ['Lora', 'Georgia', 'serif'],
       }
     },
   },

@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "deploy": "vercel --prod"
+    "deploy": "vercel --prod",
+    "build-css": "tailwindcss -i ./src/styles.css -o ./dist/output.css"
   },
   "keywords": [],
   "author": "",

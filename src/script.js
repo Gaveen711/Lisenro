@@ -63,7 +63,7 @@ const CAKES = [
         sizes: ["8 inch", "10 inch"],
         image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=800&q=80&auto=format"
     }
-    
+
     // TO ADD MORE CAKES:
     // Copy the block above and paste here, then edit the details
     // Make sure to add a comma after the previous cake
@@ -87,12 +87,12 @@ const CAKES = [
 function renderCakes() {
     // Get the grid container where cakes will be displayed
     const grid = document.getElementById('cakes-grid');
-    
+
     // Create HTML for each cake
     const cakesHTML = CAKES.map((cake, index) => {
         // Calculate stagger class (max 4)
         const staggerClass = `stagger-${Math.min(index + 1, 4)}`;
-        
+
         return `
             <div class="cake-card bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl cursor-pointer animate-fade-in-up ${staggerClass}">
                 <!-- Cake Image -->
@@ -132,10 +132,10 @@ function renderCakes() {
             </div>
         `;
     }).join(''); // Join all cake cards into one string
-    
+
     // Insert the HTML into the page
     grid.innerHTML = cakesHTML;
-    
+
     // Populate the cake dropdown in the order form
     populateCakeDropdown();
 }
@@ -147,12 +147,12 @@ function renderCakes() {
 function populateCakeDropdown() {
     // Get the dropdown element
     const cakeSelect = document.querySelector('#orderForm select[name="cake"]');
-    
+
     // Create options for each cake
-    const optionsHTML = CAKES.map(cake => 
+    const optionsHTML = CAKES.map(cake =>
         `<option value="${cake.name}">${cake.name}</option>`
     ).join('');
-    
+
     // Insert options into dropdown
     cakeSelect.innerHTML = '<option value="">Choose a cake...</option>' + optionsHTML;
 }
@@ -168,11 +168,11 @@ function populateCakeDropdown() {
  */
 function openModal(modalId) {
     const modal = document.getElementById(modalId);
-    
+
     // Show the modal
     modal.classList.remove('hidden');
     modal.classList.add('flex');
-    
+
     // Prevent scrolling on the page when modal is open
     document.body.style.overflow = 'hidden';
 }
@@ -183,11 +183,11 @@ function openModal(modalId) {
  */
 function closeModal(modalId) {
     const modal = document.getElementById(modalId);
-    
+
     // Hide the modal
     modal.classList.add('hidden');
     modal.classList.remove('flex');
-    
+
     // Re-enable scrolling on the page
     document.body.style.overflow = 'auto';
 }
@@ -199,9 +199,9 @@ function closeModal(modalId) {
 function setupModalClickOutside() {
     // Get all modal overlays
     const modals = document.querySelectorAll('.modal-overlay');
-    
+
     modals.forEach(modal => {
-        modal.addEventListener('click', function(event) {
+        modal.addEventListener('click', function (event) {
             // If clicking directly on the overlay (not the content inside)
             if (event.target === this) {
                 closeModal(this.id);
@@ -221,14 +221,14 @@ function setupModalClickOutside() {
  */
 function setupOrderForm() {
     const orderForm = document.getElementById('orderForm');
-    
-    orderForm.addEventListener('submit', function(event) {
+
+    orderForm.addEventListener('submit', function (event) {
         // Prevent default form submission
         event.preventDefault();
-        
+
         // Get form data
         const formData = new FormData(this);
-        
+
         // Create email body with all order details
         const emailBody = `
 New Cake Order!
@@ -244,19 +244,19 @@ Order Details:
 - Delivery Date: ${formData.get('deliveryDate')}
 - Special Requests: ${formData.get('message') || 'None'}
         `.trim();
-        
+
         // Create email subject
         const subject = `New Cake Order - ${formData.get('cake')}`;
-        
+
         // Open email client with pre-filled information
         window.location.href = `mailto:${BUSINESS_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
-        
+
         // Close the modal
         closeModal('orderModal');
-        
+
         // Reset the form
         this.reset();
-        
+
         // Optional: Show success message
         // You can uncomment this to add a thank you message
         // alert('Thank you! Your order form will open in your email client.');
@@ -269,14 +269,14 @@ Order Details:
  */
 function setupCustomForm() {
     const customForm = document.getElementById('customForm');
-    
-    customForm.addEventListener('submit', function(event) {
+
+    customForm.addEventListener('submit', function (event) {
         // Prevent default form submission
         event.preventDefault();
-        
+
         // Get form data
         const formData = new FormData(this);
-        
+
         // Create email body with all custom cake details
         const emailBody = `
 Custom Cake Request!
@@ -297,19 +297,19 @@ Cake Requirements:
 Description:
 ${formData.get('description')}
         `.trim();
-        
+
         // Create email subject
         const subject = `Custom Cake Request - ${formData.get('occasion')}`;
-        
+
         // Open email client with pre-filled information
         window.location.href = `mailto:${BUSINESS_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
-        
+
         // Close the modal
         closeModal('customModal');
-        
+
         // Reset the form
         this.reset();
-        
+
         // Optional: Show success message
         // alert('Thank you! Your custom request will open in your email client.');
     });
@@ -323,10 +323,10 @@ function setupDateValidation() {
     // Get tomorrow's date
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
-    
+
     // Format as YYYY-MM-DD for input[type="date"]
     const minDate = tomorrow.toISOString().split('T')[0];
-    
+
     // Set minimum date on all delivery date inputs
     const dateInputs = document.querySelectorAll('input[name="deliveryDate"]');
     dateInputs.forEach(input => {
@@ -341,15 +341,15 @@ function setupDateValidation() {
 function setupSmoothScrolling() {
     // Get all anchor links that start with #
     const links = document.querySelectorAll('a[href^="#"]');
-    
+
     links.forEach(link => {
-        link.addEventListener('click', function(event) {
+        link.addEventListener('click', function (event) {
             event.preventDefault();
-            
+
             // Get the target section
             const targetId = this.getAttribute('href');
             const targetSection = document.querySelector(targetId);
-            
+
             if (targetSection) {
                 // Scroll to section smoothly
                 targetSection.scrollIntoView({
@@ -365,25 +365,25 @@ function setupSmoothScrolling() {
 /* INITIALIZE EVERYTHING */
 /* This runs when the page loads */
 /* ============================================== */
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     console.log('🎂 Sweet Delights website loaded!');
-    
+
     // Render all cakes on the page
     renderCakes();
-    
+
     // Setup modal click-outside-to-close
     setupModalClickOutside();
-    
+
     // Setup form submissions
     setupOrderForm();
     setupCustomForm();
-    
+
     // Setup date validation
     setupDateValidation();
-    
+
     // Setup smooth scrolling
     setupSmoothScrolling();
-    
+
     console.log('✅ All features initialized!');
 });
 
