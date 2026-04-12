@@ -1,4 +1,9 @@
 /* ============================================== */
+/* DATABASE CLIENT */
+/* ============================================== */
+import { supabase } from './supabaseClient.js';
+
+/* ============================================== */
 /* BUSINESS CONFIGURATION */
 /* UPDATE YOUR BUSINESS INFO HERE */
 /* ============================================== */
@@ -214,12 +219,12 @@ function setupModalClickOutside() {
 
 /**
  * Handle Order Form Submission
- * Opens email with order details
+ * Sends order to Supabase or opens email with order details
  */
 function setupOrderForm() {
     const orderForm = document.getElementById('orderForm');
 
-    orderForm.addEventListener('submit', function (event) {
+    orderForm.addEventListener('submit', async function (event) {
         // Prevent default form submission
         event.preventDefault();
 
@@ -244,30 +249,60 @@ Order Details:
 
         // Create email subject
         const subject = `New Cake Order - ${formData.get('cake')}`;
+        
+        // Disable button while processing
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerText;
+        submitBtn.innerText = 'Processing...';
+        submitBtn.disabled = true;
 
-        // Open email client with pre-filled information
-        window.location.href = `mailto:${BUSINESS_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+        if (supabase) {
+            // Save to Supabase
+            const { error } = await supabase
+                .from('orders')
+                .insert([{
+                    customer_name: formData.get('name'),
+                    customer_email: formData.get('email'),
+                    customer_phone: formData.get('phone'),
+                    cake_name: formData.get('cake'),
+                    size: formData.get('size'),
+                    delivery_date: formData.get('deliveryDate'),
+                    special_requests: formData.get('message'),
+                    status: 'Pending'
+                }]);
+            
+            if (error) {
+                console.error('Database Error:', error);
+                alert('We had trouble connecting to the database. Trying email window instead...');
+                window.location.href = `mailto:${BUSINESS_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+            } else {
+                alert('🎉 Order instantly sent to the bakery! We will review and contact you shortly.');
+            }
+        } else {
+            // Open email client with pre-filled information fallback
+            window.location.href = `mailto:${BUSINESS_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+            alert('Opening your email client to send the automated order form.');
+        }
 
         // Close the modal
         closeModal('orderModal');
 
         // Reset the form
         this.reset();
-
-        // Optional: Show success message
-        // You can uncomment this to add a thank you message
-        alert('Thank you! Your order form will open in your email.');
+        
+        submitBtn.innerText = originalText;
+        submitBtn.disabled = false;
     });
 }
 
 /**
  * Handle Custom Cake Form Submission
- * Opens email with custom cake request details
+ * Sends request to Supabase or opens email
  */
 function setupCustomForm() {
     const customForm = document.getElementById('customForm');
 
-    customForm.addEventListener('submit', function (event) {
+    customForm.addEventListener('submit', async function (event) {
         // Prevent default form submission
         event.preventDefault();
 
@@ -298,17 +333,50 @@ ${formData.get('description')}
         // Create email subject
         const subject = `Custom Cake Request - ${formData.get('occasion')}`;
 
-        // Open email client with pre-filled information
-        window.location.href = `mailto:${BUSINESS_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerText;
+        submitBtn.innerText = 'Processing...';
+        submitBtn.disabled = true;
+
+        if (supabase) {
+            // Save to Supabase
+            const { error } = await supabase
+                .from('custom_requests')
+                .insert([{
+                    customer_name: formData.get('name'),
+                    customer_email: formData.get('email'),
+                    customer_phone: formData.get('phone'),
+                    occasion: formData.get('occasion'),
+                    preferred_flavor: formData.get('flavor'),
+                    approx_size: formData.get('size'),
+                    servings: formData.get('servings'),
+                    budget: formData.get('budget'),
+                    delivery_date: formData.get('deliveryDate'),
+                    description: formData.get('description'),
+                    status: 'Pending'
+                }]);
+            
+            if (error) {
+                console.error('Database Error:', error);
+                alert('We had trouble connecting to the database. Trying email window instead...');
+                window.location.href = `mailto:${BUSINESS_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+            } else {
+                alert('🎉 Custom request securely sent! A master baker will review this and text you shortly.');
+            }
+        } else {
+             // Open email client with pre-filled information
+            window.location.href = `mailto:${BUSINESS_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+            alert('Opening your email client to send the request format.');
+        }
 
         // Close the modal
         closeModal('customModal');
 
         // Reset the form
         this.reset();
-
-        // Optional: Show success message
-        alert('Thank you! Your custom request will open in your email.');
+        
+        submitBtn.innerText = originalText;
+        submitBtn.disabled = false;
     });
 }
 
