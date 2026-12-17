@@ -1,0 +1,118 @@
+/* The baker's finishing stroke follows the last word even when the title wraps. */
+#craft-title span { position: relative; white-space: nowrap; }
+#craft-title svg {
+  position: absolute;
+  top: 89%;
+  left: -4%;
+  width: 110%;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes cake-drift { to { transform: translateY(12%) scale(1.09); } }
+@keyframes title-drift { to { translate: 0 -4rem; opacity: .15; } }
+@keyframes cake-front {
+  from { opacity: .2; transform: perspective(60rem) translateY(8%) rotateX(-12deg) scale(.88); }
+}
+@keyframes lettering {
+  from { opacity: .1; transform: translateX(-1.25rem) rotate(-2deg); }
+}
+@keyframes slide-controls {
+  from { opacity: 0; transform: translateX(1.6rem); }
+}
+@keyframes draw-icing { from { stroke-dashoffset: 1; } }
+@keyframes photo-entry { from { opacity: .4; transform: scale(.93); } }
+@keyframes star-pop {
+  from { transform: rotate(-54deg) scale(.2); opacity: 0; }
+  70% { transform: rotate(6deg) scale(1.12); }
+}
+@keyframes quote-entry {
+  from { opacity: .1; transform: perspective(65rem) rotateX(15deg) scale(.94); }
+}
+@keyframes write-line { from { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    #hero { view-timeline-name: --showcase; }
+    .hero-copy {
+      animation: title-drift auto both;
+      animation-timeline: --showcase;
+      animation-range: exit 0% exit 85%;
+    }
+    @media (min-width: 768px) and (min-aspect-ratio: 6/5) {
+      .stage {
+        animation: cake-drift auto both;
+        animation-timeline: --showcase;
+        animation-range: exit 0% exit 100%;
+      }
+    }
+  }
+
+  .collection-head.in-view h2,
+  .bakery-contact .in-view h2 {
+    transform-origin: left center;
+    animation: lettering .85s var(--ease) backwards;
+  }
+  .collection-head.in-view .directions {
+    animation: slide-controls .7s var(--ease) .14s backwards;
+  }
+  .cake-card.in-view .cake-photo {
+    transform-origin: center bottom;
+    animation: cake-front .9s var(--ease) var(--arrival) backwards;
+  }
+  .cake-card.in-view h3,
+  .cake-card.in-view p {
+    animation: unfurl .64s var(--ease) calc(var(--arrival) + 120ms) backwards;
+  }
+  .cake-card.in-view p { animation-delay: calc(var(--arrival) + 190ms); }
+
+  .craft-photo.in-view { animation: photo-entry 1s var(--ease); }
+  .craft-story > .in-view { animation: unfurl .8s var(--ease) backwards; }
+  .craft-story p.in-view:first-of-type { animation-delay: .1s; }
+  .craft-story p.in-view:last-of-type { animation-delay: .17s; }
+  .craft-story button.in-view { animation-delay: .21s; }
+  .craft-story .in-view path {
+    stroke-dasharray: 1;
+    animation: draw-icing 1.1s cubic-bezier(.54,.08,.2,1) .26s backwards;
+  }
+
+  .review-stars.in-view use {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: star-pop .56s var(--ease) backwards;
+  }
+  .review-stars.in-view use:nth-of-type(2) { animation-delay: 65ms; }
+  .review-stars.in-view use:nth-of-type(3) { animation-delay: 130ms; }
+  .review-stars.in-view use:nth-of-type(4) { animation-delay: 195ms; }
+  .review-stars.in-view use:nth-of-type(5) { animation-delay: 260ms; }
+  #review-quotes.in-view {
+    animation: quote-entry 1s var(--ease) .16s backwards;
+  }
+  .review-pager.in-view {
+    animation: unfurl .7s var(--ease) .34s backwards;
+  }
+
+  .bakery-contact .in-view p { animation: unfurl .7s var(--ease) .14s backwards; }
+  .enquiry-links.in-view a {
+    position: relative;
+    border-color: transparent;
+    animation: slide-controls .7s var(--ease) backwards;
+  }
+  .enquiry-links.in-view a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    background: #916e61;
+    transform-origin: left;
+    animation: write-line .85s var(--ease) backwards;
+  }
+  .enquiry-links.in-view a + a,
+  .enquiry-links.in-view a + a::after { animation-delay: .15s; }
+  .bakery-footer.in-view p { animation: unfurl .75s var(--ease) backwards; }
+  .bakery-footer.in-view p + p { animation-delay: .15s; }
+
+}

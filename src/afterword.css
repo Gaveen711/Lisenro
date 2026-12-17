@@ -1,0 +1,301 @@
+.craft {
+  display: grid;
+  grid-template-columns: 52% 1fr;
+  background: var(--berry);
+  color: var(--cream);
+}
+
+.craft-photo {
+  position: relative;
+  overflow: hidden;
+}
+
+.craft-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 27% center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .craft-photo img {
+      animation: craft-detail auto var(--ease) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 68%;
+    }
+
+    @keyframes craft-detail {
+      from { transform: scale(1.12); }
+      to { transform: scale(1); }
+    }
+  }
+}
+
+.craft-story {
+  padding: clamp(6rem, 9vw, 11rem) var(--gutter);
+  align-self: center;
+}
+
+.craft-story h2,
+.bakery-contact h2 {
+  font: 500 clamp(3.125rem, 5vw, 7.5rem)/0.98 var(--display);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  margin-bottom: 1.6rem;
+}
+
+.craft-story p,
+.bakery-contact p {
+  font-size: clamp(1rem, 1.14vw, 1.25rem);
+  line-height: 1.7;
+  max-width: 43ch;
+  text-wrap: pretty;
+}
+
+.craft-story p + p {
+  margin-top: 1em;
+}
+
+.craft-story button {
+  margin-top: 2rem;
+  padding: 1rem 1.65rem;
+  border-radius: 100vw;
+  background: var(--cream);
+  color: var(--berry);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: transform 240ms var(--ease), background-color 240ms var(--ease);
+}
+
+.craft-story button:hover {
+  background: var(--gold);
+  transform: translateY(-2px);
+}
+
+.craft-story button:active,
+.review-pager button:active {
+  transform: scale(.96);
+}
+
+.cake-reviews {
+  padding: clamp(6rem, 8.5vw, 10rem) var(--gutter);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+}
+
+.review-stars {
+  width: 7rem;
+  margin: 0 auto 2.25rem;
+  color: var(--berry);
+}
+
+/* The longest quote reserves enough space so the controls stay still. */
+#review-quotes {
+  display: grid;
+  width: min(100%, 68vw, 72rem);
+  margin-inline: auto;
+}
+
+#review-quotes figure {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  transition: opacity 540ms var(--ease), transform 600ms var(--ease);
+}
+
+#review-quotes [aria-hidden="true"] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(.8rem);
+  transition: none;
+}
+
+#review-quotes blockquote {
+  font: italic 500 clamp(1.8rem, 3.25vw, 3.5rem)/1.13 var(--display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+#review-quotes figcaption {
+  font-weight: 600;
+}
+
+#review-quotes figcaption span {
+  display: block;
+  margin-top: .2rem;
+  font-size: .875rem;
+  font-weight: 400;
+  color: #795548;
+}
+
+.review-pager {
+  display: flex;
+  gap: 1.4rem;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2rem;
+  font-variant-numeric: tabular-nums;
+  font-size: .875rem;
+}
+
+.review-pager button {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #ab8b7e;
+  transition: transform 200ms var(--ease), color 240ms var(--ease), background-color 240ms var(--ease);
+}
+
+.review-pager button:hover {
+  color: var(--cream);
+  background: var(--ink);
+}
+
+.bakery-contact,
+.bakery-footer {
+  padding-inline: var(--gutter) max(5.5rem, var(--gutter));
+  background: #21110e;
+  color: var(--cream);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+.bakery-contact {
+  padding-block: clamp(6rem, 8vw, 10rem);
+}
+
+.bakery-contact h2 {
+  font-size: clamp(3.5rem, 8vw, 12rem);
+  margin-bottom: 1rem;
+}
+
+.enquiry-links {
+  flex: 0 0 clamp(16rem, 30vw, 38rem);
+}
+
+.enquiry-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+  font-size: clamp(1rem, 1.35vw, 1.35rem);
+  border-bottom: 1px solid #70514a;
+  padding-block: 1.35rem;
+  transition: color 230ms var(--ease);
+}
+
+.enquiry-links svg {
+  color: var(--gold);
+  transition: transform 300ms var(--ease);
+}
+
+.enquiry-links a:hover {
+  color: var(--gold);
+}
+
+.enquiry-links a:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.bakery-footer {
+  padding-block: 2rem;
+  border-top: 1px solid #533731;
+  color: #dac0ad;
+  font-size: .875rem;
+}
+
+.bakery-shortcut {
+  --bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
+  position: fixed;
+  z-index: 10;
+  right: 1.25rem;
+  bottom: var(--bottom);
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--berry);
+  color: var(--cream);
+  box-shadow: 0 4px 20px #381d1626, inset 0 0 0 1px #fbf5eb52;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(.75rem);
+  transition: opacity 230ms var(--ease), transform 320ms var(--ease), visibility 0s 320ms;
+}
+
+#scroll-top-btn {
+  bottom: calc(var(--bottom) + 3.5rem);
+  color: var(--ink);
+  background: var(--cream);
+}
+
+.bakery-shortcut.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.bakery-shortcut.is-visible:hover {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 767px) {
+  .craft {
+    grid-template-columns: 1fr;
+  }
+
+  .craft-photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .craft-story,
+  .bakery-contact,
+  .cake-reviews {
+    padding-block: 5.5rem 4rem;
+  }
+
+  #review-quotes {
+    width: 100%;
+  }
+
+  .bakery-contact,
+  .bakery-footer {
+    flex-direction: column;
+    align-items: start;
+    padding-right: 4.25rem;
+  }
+
+  .bakery-footer {
+    gap: .4rem;
+  }
+
+  .enquiry-links {
+    flex: auto;
+    width: 100%;
+  }
+
+  .bakery-shortcut {
+    --bottom: calc(env(safe-area-inset-bottom, 0px) + .75rem);
+    right: .75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  #scroll-top-btn {
+    bottom: calc(var(--bottom) + 3.25rem);
+  }
+}

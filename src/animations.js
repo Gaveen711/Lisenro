@@ -1,111 +1,61 @@
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+// Ignore tiny changes of direction from touch inertia and elastic overscroll.
+function setupMasthead() {
+    const nav = document.querySelector('.masthead');
+    let lastY = 0;
+    let queued = false;
 
-// Register the ScrollTrigger plugin with GSAP
-gsap.registerPlugin(ScrollTrigger);
-
-export function initAnimations() {
-  console.log("🍏 Apple-Level GSAP Animations initialized!");
-
-  // 1. Navbar Glassmorphism scroll effect
-  const nav = document.querySelector('nav');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-      nav.classList.add('shadow-md', 'backdrop-blur-xl', 'bg-cream/90');
-      nav.classList.remove('bg-cream/95');
-    } else {
-      nav.classList.remove('shadow-md', 'backdrop-blur-xl', 'bg-cream/90');
-      nav.classList.add('bg-cream/95');
+    function update() {
+        queued = false;
+        const end = document.documentElement.scrollHeight - innerHeight;
+        const y = Math.max(0, Math.min(scrollY, end));
+        const delta = y - lastY;
+        if (y > 16 && Math.abs(delta) < 10) return;
+        lastY = y;
+        nav.classList.toggle('is-scrolled', y > 16);
+        nav.classList.toggle('is-hidden', y > 16 && delta > 0 && !document.querySelector('dialog[open]'));
     }
-  });
 
-  // 2. Hero Section - Parallax and Floating Fade In
-  gsap.from("h2", {
-    y: 80,
-    opacity: 0,
-    duration: 1.5,
-    ease: "power4.out",
-    delay: 0.2
-  });
-  
-  gsap.from(".hero-tagline", {
-    y: 50,
-    opacity: 0,
-    duration: 1.5,
-    ease: "power4.out",
-    delay: 0.4
-  });
-
-  gsap.from(".hero-btn", {
-    y: 30,
-    opacity: 0,
-    duration: 1.5,
-    ease: "power4.out",
-    stagger: 0.2,
-    delay: 0.6
-  });
-
-  gsap.to(".animate-float", {
-    y: -30,
-    duration: 4,
-    repeat: -1,
-    yoyo: true,
-    ease: "sine.inOut"
-  });
-
-  // 3. Trust Section - Staggered ScrollTrigger
-  const trustBoxes = gsap.utils.toArray('.trust-box');
-  if(trustBoxes.length) {
-    gsap.from(trustBoxes, {
-      scrollTrigger: {
-        trigger: "#trust",
-        start: "top 80%",
-        toggleActions: "play none none reverse"
-      },
-      y: 100,
-      opacity: 0,
-      duration: 1.2,
-      stagger: 0.2,
-      ease: "power3.out"
-    });
-  }
-
-  // 4. Cakes Gallery ScrollTrigger
-  // Wait for cakes to be injected into DOM by script.js
-  setTimeout(() => {
-      const cakes = gsap.utils.toArray('.cake-card');
-      if(cakes.length) {
-        gsap.from(cakes, {
-          scrollTrigger: {
-            trigger: "#cakes-grid",
-            start: "top 80%"
-          },
-          y: 60,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.15,
-          ease: "back.out(1.2)"
-        });
-      }
-  }, 500);
-
-  // 4. Contact Form - Entrance
-  gsap.from("#contact h3, #contact p, #contact a", {
-    scrollTrigger: {
-      trigger: "#contact",
-      start: "top 85%"
-    },
-    y: 50,
-    opacity: 0,
-    duration: 1,
-    stagger: 0.15,
-    ease: "power2.out"
-  });
+    nav.addEventListener('focusin', () => nav.classList.remove('is-hidden'));
+    document.addEventListener('scroll', () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(update);
+    }, { passive: true });
+    update();
 }
 
-// Call immediately if DOM is ready, otherwise wait for load
-if (document.readyState === 'loading') {    
-    window.addEventListener('load', () => setTimeout(initAnimations, 100));
-} else {
-    setTimeout(initAnimations, 100);
+export function initAnimations() {
+    setupMasthead();
+    const hero = document.getElementById('hero');
+    const shortcuts = document.querySelectorAll('.bakery-shortcut');
+    const visibility = new IntersectionObserver(([entry]) => {
+        shortcuts.forEach(link => link.classList.toggle('is-visible', !entry.isIntersecting));
+    }, { rootMargin: '-32px 0px 0px' });
+    visibility.observe(hero);
+
+    // Stagger only cards arriving together, so a single swipe never waits.
+    const reveal = new IntersectionObserver(entries => {
+        let delay = 0;
+        for (const entry of entries) {
+            const element = entry.target;
+            if (entry.isIntersecting && entry.intersectionRatio >= .06) {
+                if (element.classList.contains('cake-card')) {
+                    element.style.setProperty('--arrival', delay + 'ms');
+                    delay += 90;
+                }
+                element.classList.add('in-view');
+            } else if (entry.boundingClientRect.top >= innerHeight && !element.getAnimations().length) {
+                // Ignore movement from the entrance itself. Re-arm only below the viewport.
+                element.classList.remove('in-view');
+            }
+        }
+    }, { threshold: [0, .06] });
+    // Observe the content itself, since a section can have a full screen of
+    // photography or generous margins above its text on smaller displays.
+    const targets = [
+        '.collection-head', '.cake-card', '.craft-photo', '.craft-story > *',
+        '.review-stars', '#review-quotes', '.review-pager',
+        '.bakery-contact > div', '.bakery-footer',
+    ];
+    document.querySelectorAll(targets.join(',')).forEach(element => reveal.observe(element));
 }

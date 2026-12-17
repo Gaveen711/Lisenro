@@ -1,16 +1,21 @@
-<!-- ============================================== -->
-<!-- CAKES GALLERY SECTION -->
-<!-- This gets filled with JavaScript -->
-<!-- ============================================== -->
-<section id="cakes" class="py-20 bg-[#050505]">
-  <div class="container mx-auto px-6 lg:px-12">
-    <!-- SECTION HEADING -->
-    <h3 class="text-5xl font-semibold text-white text-center mb-16">Our Signature Cakes</h3>
-
-    <!-- CAKE CARDS GRID -->
-    <!-- JavaScript fills this with cake cards -->
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10" id="cakes-grid">
-      <!-- Cakes will appear here automatically -->
+<section id="cakes" aria-labelledby="cakes-heading">
+  <div class="collection-head">
+    <h2 id="cakes-heading">Our signature cakes</h2>
+    <div class="directions">
+      <button type="button" aria-label="Previous cakes" aria-controls="cakes-grid">{{> arrow }}</button>
+      <button type="button" aria-label="Next cakes" aria-controls="cakes-grid">{{> arrow }}</button>
     </div>
   </div>
+  <ul id="cakes-grid"></ul>
+  <template id="cake-item">
+    <li class="cake-card">
+      <div class="cake-photo"><img loading="lazy" decoding="async" alt=""></div>
+      <h3></h3>
+      <p></p>
+      <div class="cake-action">
+        <span></span>
+        <button type="button">Order now {{> arrow }}</button>
+      </div>
+    </li>
+  </template>
 </section>

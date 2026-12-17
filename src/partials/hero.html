@@ -1,152 +1,42 @@
-<section id="hero"
-  class="relative w-full h-screen flex items-center justify-center bg-[#000] overflow-hidden cursor-default">
-
-  <div class="absolute inset-0 z-0 pointer-events-none">
-    <div class="absolute inset-0 opacity-60">
-      <div id="blob-1"
-        class="absolute top-[-20%] left-[-10%] w-[80vw] h-[80vw] bg-amber-600 rounded-full mix-blend-screen filter blur-[140px] transition-transform duration-[1200ms] ease-out">
-      </div>
-
-      <div id="blob-2"
-        class="absolute bottom-[-20%] right-[-10%] w-[70vw] h-[70vw] bg-orange-900 rounded-full mix-blend-screen filter blur-[140px] transition-transform duration-[1500ms] ease-out">
-      </div>
-
-      <div id="cursor-glow"
-        class="absolute top-0 left-0 w-[50vw] h-[50vw] bg-white/10 rounded-full -translate-x-1/2 -translate-y-1/2 filter blur-[120px] pointer-events-none transition-opacity duration-700 opacity-0">
-      </div>
+<section id="hero" aria-label="Featured cakes" aria-roledescription="carousel">
+  <div class="stage">
+    <div class="stage-photos">
+      <img class="current" src="/images/fudge.webp" srcset="/images/fudge-small.webp 1080w, /images/fudge.webp 1672w"
+        sizes="(max-width: 600px) 170vw, 100vw" alt="Chocolate ganache cake topped with raspberries and chocolate curls"
+        data-cake="1" fetchpriority="high">
+      <img src="/images/vanilla.webp" srcset="/images/vanilla-small.webp 1080w, /images/vanilla.webp 1672w"
+        sizes="(max-width: 600px) 170vw, 100vw" alt="Vanilla cream cake with fresh berries"
+        data-cake="2" aria-hidden="true" fetchpriority="low">
+      <img src="/images/velvet.webp" srcset="/images/velvet-small.webp 1080w, /images/velvet.webp 1672w"
+        sizes="(max-width: 600px) 170vw, 100vw" alt="Red velvet cake with piped cream cheese rosettes"
+        data-cake="3" aria-hidden="true" fetchpriority="low">
     </div>
-
-    <div class="absolute inset-0 opacity-[0.05] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"></div>
   </div>
-
-  <div class="container mx-auto px-6 relative z-10">
-    <div class="flex flex-col items-center text-center">
-
-      <span
-        class="inline-block text-amber-500 font-medium tracking-[0.4em] uppercase text-xs md:text-sm mb-6 opacity-0 animate-fade-in-up">
-        The Art of Baking
-      </span>
-
-      <h1
-        class="text-7xl md:text-[140px] font-bold text-white tracking-tighter leading-[0.85] mb-10 opacity-0 animate-fade-in-up-delay-1">
-        Sweet <br> Delights.
-      </h1>
-
-      <p
-        class="max-w-xl mx-auto text-lg md:text-2xl text-zinc-400 font-light leading-relaxed mb-12 opacity-0 animate-fade-in-up-delay-2">
-        Handcrafted elegance. Designed for the palate, <br class="hidden md:block"> refined for the most exclusive
-        moments.
-      </p>
-
-      <div class="flex flex-col sm:flex-row gap-8 justify-center items-center opacity-0 animate-fade-in-up-delay-3">
-        <button onclick="openModal('orderModal')"
-          class="px-10 py-4 bg-white text-black rounded-full font-bold text-lg hover:bg-zinc-200 transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-2xl shadow-white/10">
-          Order Now
-        </button>
-
-        <button onclick="openModal('customModal')"
-          class="group text-white text-lg font-medium flex items-center gap-2 hover:text-amber-400 transition-colors">
-          Custom Cake Orders
-          <span class="transition-transform group-hover:translate-x-2">→</span>
-        </button>
+  <div class="hero-copy">
+    <p class="provenance">Handcrafted in Sri Lanka</p>
+    <h1><span>Sweet</span> <em>Delights</em></h1>
+    <p class="intro">Made-to-order cakes for birthdays, weddings and everything in between.</p>
+    <div class="hero-actions">
+      <a class="explore" href="#cakes">Explore Cakes
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M3 12h17m-7-7 7 7-7 7"/>
+        </svg></span>
+      </a>
+      <button type="button" class="custom-request" onclick="openModal('customModal')">Custom Orders</button>
+    </div>
+  </div>
+  <div class="stage-foot">
+    <div class="slide-meter" aria-hidden="true">
+      <span class="position"></span><div><i></i></div><span class="total"></span>
+    </div>
+    <div class="feature-control">
+      <button class="featured-order" type="button" aria-live="polite" aria-atomic="true">
+        <span class="sr-only">Order </span><span class="feature-name"></span><span class="feature-price"></span>
+      </button>
+      <div class="directions">
+        <button type="button" aria-label="Previous featured cake">{{> arrow }}</button>
+        <button type="button" aria-label="Next featured cake">{{> arrow }}</button>
       </div>
     </div>
   </div>
-
-  <a href="#cakes" class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 opacity-60 hover:opacity-100 transition-opacity duration-300 animate-fade-in-up-delay-3 group">
-    <span class="text-[10px] uppercase tracking-[0.3em] text-white/80 group-hover:text-white transition-colors">Scroll</span>
-    <div class="w-[1px] h-12 bg-gradient-to-b from-white/80 to-transparent origin-top animate-scroll-line"></div>
-  </a>
 </section>
-
-<style>
-  /* Entrance Animations with Apple's Cubic-Bezier */
-  @keyframes fade-in-up {
-    from {
-      opacity: 0;
-      transform: translateY(60px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes scroll-line {
-    0% {
-      transform: scaleY(0);
-      transform-origin: top;
-    }
-
-    50% {
-      transform: scaleY(1);
-      transform-origin: top;
-    }
-
-    51% {
-      transform: scaleY(1);
-      transform-origin: bottom;
-    }
-
-    100% {
-      transform: scaleY(0);
-      transform-origin: bottom;
-    }
-  }
-
-  .animate-fade-in-up {
-    animation: fade-in-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-
-  .animate-fade-in-up-delay-1 {
-    animation: fade-in-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
-  }
-
-  .animate-fade-in-up-delay-2 {
-    animation: fade-in-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
-  }
-
-  .animate-fade-in-up-delay-3 {
-    animation: fade-in-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
-  }
-
-  .animate-scroll-line {
-    animation: scroll-line 3s infinite cubic-bezier(0.65, 0, 0.35, 1);
-  }
-
-  /* Smooth scroll for the whole page */
-  html {
-    scroll-behavior: smooth;
-  }
-</style>
-
-<script>
-  const heroSection = document.getElementById('hero');
-  const b1 = document.getElementById('blob-1');
-  const b2 = document.getElementById('blob-2');
-  const spotlight = document.getElementById('cursor-glow');
-
-  heroSection.addEventListener('mousemove', (e) => {
-    const { clientX, clientY } = e;
-
-    // Normalize coordinates from -0.5 to 0.5
-    const moveX = (clientX / window.innerWidth) - 0.5;
-    const moveY = (clientY / window.innerHeight) - 0.5;
-
-    // Apply smooth parallax movement to background blobs
-    b1.style.transform = `translate(${moveX * 60}px, ${moveY * 60}px)`;
-    b2.style.transform = `translate(${moveX * -90}px, ${moveY * -90}px)`;
-
-    // Position the spotlight
-    spotlight.style.opacity = "1";
-    spotlight.style.left = `${clientX}px`;
-    spotlight.style.top = `${clientY}px`;
-  });
-
-  heroSection.addEventListener('mouseleave', () => {
-    b1.style.transform = `translate(0, 0)`;
-    b2.style.transform = `translate(0, 0)`;
-    spotlight.style.opacity = "0";
-  });
-</script>

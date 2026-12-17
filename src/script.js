@@ -1,3 +1,6 @@
+import { setupAfterword } from './afterword.js';
+import { initAnimations } from './animations.js';
+
 /* ============================================== */
 /* NO DATABASE - ORDERS VIA WHATSAPP / EMAIL */
 /* ============================================== */
@@ -69,27 +72,27 @@ const CAKES = [
     },
     {
         id: 7,
-        name: "Triple Berry Delight",
-        description: "White cake layered with strawberry, raspberry, and blueberry compote",
+        name: "Pistachio Rose",
+        description: "Pistachio sponge with rose buttercream, crushed pistachios and rose petals",
         price: "Rs. 4,200",  // EDIT PRICE HERE
         sizes: ["8 inch", "10 inch"],
-        image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=800&q=80&auto=format"
+        image: "/images/pistachio.webp"
     },
     {
         id: 8,
-        name: "Triple Berry Delight",
-        description: "White cake layered with strawberry, raspberry, and blueberry compote",
+        name: "Salted Caramel",
+        description: "Brown sugar sponge with caramel buttercream, soft fudge and sea salt",
         price: "Rs. 4,200",  // EDIT PRICE HERE
         sizes: ["8 inch", "10 inch"],
-        image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=800&q=80&auto=format"
+        image: "/images/caramel.webp"
     },
     {
         id: 9,
-        name: "Triple Berry Delight",
-        description: "White cake layered with strawberry, raspberry, and blueberry compote",
+        name: "Mango Coconut",
+        description: "Coconut sponge layered with mango cream and topped with fresh mango",
         price: "Rs. 4,200",  // EDIT PRICE HERE
         sizes: ["8 inch", "10 inch"],
-        image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=800&q=80&auto=format"
+        image: "/images/mango.webp"
     },
 
     // TO ADD MORE CAKES:
@@ -98,7 +101,7 @@ const CAKES = [
     // Example:
     // ,
     // {
-    //     id: 7,
+    //     id: 10,
     //     name: "Your New Cake",
     //     description: "Description here",
     //     price: "Rs. 3,000",
@@ -107,146 +110,160 @@ const CAKES = [
     // }
 ];
 
-/* ============================================== */
-/* RENDER CAKES FUNCTION */
-/* This creates the cake cards on the page */
-/* Runs automatically when page loads */
-/* ============================================== */
-function renderCakes() {
-    // Get the grid container where cakes will be displayed
-    const grid = document.getElementById('cakes-grid');
-
-    // Create HTML for each cake
-    const cakesHTML = CAKES.map((cake, index) => {
-        // Calculate stagger class (max 4)
-        const staggerClass = `stagger-${Math.min(index + 1, 4)}`;
-
-        return `
-            <div onclick="openOrderModalWithCake('${cake.name.replace(/'/g, "\\'")}')" class="cake-card scroll-reveal bg-[#111] rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-amber-500/50 hover:shadow-2xl hover:-translate-y-2 cursor-pointer transition-all duration-300 ${staggerClass}">
-                <!-- Cake Image -->
-                <div class="h-72 overflow-hidden bg-[#222]">
-                    <img 
-                        src="${cake.image}" 
-                        alt="${cake.name}" 
-                        class="w-full h-full object-cover"
-                        loading="lazy"
-                        onload="this.classList.add('loaded')"
-                    >
-                </div>
-                
-                <!-- Cake Details -->
-                <div class="p-8">
-                    <!-- Cake Name -->
-                    <h4 class="text-2xl font-semibold text-white mb-3">${cake.name}</h4>
-                    
-                    <!-- Cake Description -->
-                    <p class="text-zinc-400 mb-4 leading-relaxed">${cake.description}</p>
-                    
-                    <!-- Price and Order Button -->
-                    <div class="flex justify-between items-center">
-                        <span class="text-2xl font-bold text-amber-500">${cake.price}</span>
-                        <button class="btn-primary flex items-center gap-2 group text-sm px-6 py-3">
-                            Order Now
-                            <!-- Arrow Icon -->
-                            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        `;
-    }).join(''); // Join all cake cards into one string
-
-    // Insert the HTML into the page
-    grid.innerHTML = cakesHTML;
-
-    // Populate the cake dropdown in the order form
-    populateCakeDropdown();
+function openModal(id) {
+    const dialog = document.getElementById(id);
+    dialog.showModal();
+    dialog.scrollTop = 0;
 }
 
-/* ============================================== */
-/* POPULATE CAKE DROPDOWN */
-/* Fills the "Select Cake" dropdown in order form */
-/* ============================================== */
-function populateCakeDropdown() {
-    // Get the dropdown element
-    const cakeSelect = document.querySelector('#orderForm select[name="cake"]');
-
-    // Guard: modal may not be in DOM yet
-    if (!cakeSelect) return;
-
-    // Create options for each cake
-    const optionsHTML = CAKES.map(cake =>
-        `<option value="${cake.name}">${cake.name}</option>`
-    ).join('');
-
-    // Insert options into dropdown
-    cakeSelect.innerHTML = '<option value="">Choose a cake...</option>' + optionsHTML;
+function closeModal(id) {
+    document.getElementById(id).close();
 }
 
-/* ============================================== */
-/* MODAL FUNCTIONS */
-/* Open and close popup forms */
-/* ============================================== */
-
-/**
- * Open a modal by its ID
- * @param {string} modalId - The ID of the modal to open (e.g., 'orderModal')
- */
-function openModal(modalId) {
-    const modal = document.getElementById(modalId);
-
-    // Show the modal
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-
-    // Prevent scrolling on the page when modal is open
-    document.body.style.overflow = 'hidden';
+function openOrderModalWithCake(name) {
+    document.querySelector('#orderForm select[name="cake"]').value = name;
+    openModal('orderModal');
 }
 
-/**
- * Close a modal by its ID
- * @param {string} modalId - The ID of the modal to close
- */
-function closeModal(modalId) {
-    const modal = document.getElementById(modalId);
-
-    // Hide the modal
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-
-    // Re-enable scrolling on the page
-    document.body.style.overflow = 'auto';
-}
-
-/**
- * Close modal when clicking outside of it
- * This runs automatically for all modals
- */
-function setupModalClickOutside() {
-    // Get all modal overlays
-    const modals = document.querySelectorAll('.modal-overlay');
-
-    modals.forEach(modal => {
-        modal.addEventListener('click', function (event) {
-            // If clicking directly on the overlay (not the content inside)
-            if (event.target === this) {
-                closeModal(this.id);
-            }
-        });
+function setupNavigation() {
+    const menu = document.getElementById('mobile-menu');
+    document.querySelector('.masthead > .menu-toggle').addEventListener('click', () => menu.showModal());
+    menu.addEventListener('click', event => {
+        if (event.target.closest('a,button')) menu.close();
     });
+    matchMedia('(min-width: 901px)').addEventListener('change', event => {
+        if (event.matches) menu.close();
+    });
+    for (const dialog of document.querySelectorAll('.cake-dialog')) {
+        dialog.addEventListener('click', event => {
+            if (event.target === dialog) dialog.close();
+        });
+    }
 }
 
-/* ============================================== */
-/* FORM SUBMISSION HANDLERS */
-/* Handle order form and custom cake form */
-/* ============================================== */
+function renderCakes() {
+    const grid = document.getElementById('cakes-grid');
+    const item = document.getElementById('cake-item');
+    const select = document.getElementById('order-cake');
 
-/**
- * Handle Order Form Submission
- * Sends order via WhatsApp message
- */
+    for (const cake of CAKES) {
+        const card = item.content.firstElementChild.cloneNode(true);
+        const image = card.querySelector('img');
+        // Serve a card-sized copy of the 5900px original.
+        if (cake.image === '/images/chocolate-cake.jpg') {
+            image.srcset = '/images/chocolate-cake-1000.webp 1000w';
+        }
+        image.src = cake.image;
+        image.alt = cake.name;
+        card.querySelector('h3').textContent = cake.name;
+        card.querySelector('p').textContent = cake.description;
+        card.querySelector('.cake-action span').textContent = cake.price;
+        const button = card.querySelector('button');
+        button.setAttribute('aria-label', 'Order now – ' + cake.name);
+        button.addEventListener('click', () => openOrderModalWithCake(cake.name));
+        grid.append(card);
+        select.add(new Option(cake.name, cake.name));
+    }
+
+    const [prev, next] = document.querySelectorAll('#cakes .directions button');
+    function updateButtons() {
+        prev.disabled = grid.scrollLeft <= 1;
+        next.disabled = grid.scrollWidth - grid.clientWidth - grid.scrollLeft <= 1;
+    }
+    function move(direction) {
+        if (grid.children.length < 2) return;
+        const step = grid.children[1].offsetLeft - grid.children[0].offsetLeft;
+        grid.scrollBy({ left: direction * step });
+    }
+    prev.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    grid.addEventListener('scroll', updateButtons, { passive: true });
+    new ResizeObserver(updateButtons).observe(grid);
+    updateButtons();
+}
+
+function setupShowcase() {
+    const hero = document.getElementById('hero');
+    const stage = hero.querySelector('.stage-photos');
+    const photos = [...stage.querySelectorAll('[data-cake]')];
+    const order = hero.querySelector('.featured-order');
+    const [prev, next] = hero.querySelectorAll('.directions button');
+    const slides = CAKES;
+    const existingPhotos = new Map(photos.map(photo => [Number(photo.dataset.cake), photo]));
+    for (const [index, cake] of slides.entries()) {
+        let photo = existingPhotos.get(cake.id);
+        if (!photo) {
+            photo = document.createElement('img');
+            photo.src = cake.image;
+            photo.alt = cake.name;
+            photo.loading = 'lazy';
+            photo.decoding = 'async';
+            photo.sizes = '(max-width: 600px) 170vw, 100vw';
+            photo.dataset.cake = String(cake.id);
+            photo.setAttribute('aria-hidden', 'true');
+            stage.append(photo);
+            photos.push(photo);
+        }
+        photo.style.setProperty('--image-order', index);
+    }
+    const meter = hero.querySelector('.slide-meter');
+    meter.style.setProperty('--count', slides.length);
+    meter.querySelector('.total').textContent = String(slides.length).padStart(2, '0');
+    let current = 0;
+    let timer;
+    const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    function show(step) {
+        current = (current + step + slides.length) % slides.length;
+        const cake = slides[current];
+        photos.forEach((photo, index) => {
+            photo.classList.toggle('current', index === current);
+            photo.setAttribute('aria-hidden', String(index !== current));
+        });
+        meter.querySelector('.position').textContent = String(current + 1).padStart(2, '0');
+        meter.style.setProperty('--slide', current);
+        order.querySelector('.feature-name').textContent = cake.name;
+        order.querySelector('.feature-price').textContent = cake.price;
+    }
+
+    function stop() { clearInterval(timer); }
+    function start() {
+        stop();
+        if (!prefersReducedMotion.matches && !document.hidden) {
+            timer = setInterval(() => show(1), 4800);
+        }
+    }
+    order.addEventListener('click', () => openOrderModalWithCake(slides[current].name));
+    prev.addEventListener('click', () => { show(-1); start(); });
+    next.addEventListener('click', () => { show(1); start(); });
+    hero.addEventListener('mouseenter', stop);
+    hero.addEventListener('mouseleave', start);
+    hero.addEventListener('focusin', stop);
+    hero.addEventListener('focusout', event => {
+        if (!hero.contains(event.relatedTarget)) start();
+    });
+    hero.addEventListener('pointerdown', stop, { passive: true });
+    hero.addEventListener('pointerup', start, { passive: true });
+    document.addEventListener('visibilitychange', start);
+    prefersReducedMotion.addEventListener('change', start);
+    let touchStart;
+    hero.addEventListener('touchstart', event => {
+        touchStart = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    hero.addEventListener('touchend', event => {
+        if (!touchStart) return;
+        const dx = event.changedTouches[0].clientX - touchStart.clientX;
+        const dy = event.changedTouches[0].clientY - touchStart.clientY;
+        if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) {
+            show(dx < 0 ? 1 : -1);
+            start();
+        }
+        touchStart = null;
+    });
+    show(0);
+    start();
+}
+
 function setupOrderForm() {
     const orderForm = document.getElementById('orderForm');
 
@@ -347,247 +364,15 @@ function setupDateValidation() {
     });
 }
 
-/* ============================================== */
-/* SMOOTH SCROLLING */
-/* Smooth scroll when clicking navigation links */
-/* ============================================== */
-function setupSmoothScrolling() {
-    // Get all anchor links that start with #
-    const links = document.querySelectorAll('a[href^="#"]');
-
-    links.forEach(link => {
-        link.addEventListener('click', function (event) {
-            event.preventDefault();
-
-            // Get the target section
-            const targetId = this.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
-
-            if (targetSection) {
-                // Scroll to section smoothly
-                targetSection.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
-    });
-}
-
-/* ============================================== */
-/* INITIALIZE EVERYTHING */
-/* This runs when the page loads */
-/* ============================================== */
-document.addEventListener('DOMContentLoaded', () => {
-    console.log('🎂 Sweet Delights website loaded!');
-
-    // Force page to always start at the top on refresh
-    if ('scrollRestoration' in history) {
-        history.scrollRestoration = 'manual';
-    }
-    window.scrollTo(0, 0);
-
-    // Render all cakes on the page
-    renderCakes();
-
-    // Setup modal click-outside-to-close
-    setupModalClickOutside();
-
-    // Setup form submissions
-    setupOrderForm();
-    setupCustomForm();
-
-    // Setup date validation
-    setupDateValidation();
-
-    // Setup smooth scrolling
-    setupSmoothScrolling();
-
-    // Initialize Intersection Observer for scroll animations
-    setupScrollAnimations();
-
-    // Scroll-to-top button + WhatsApp FAB visibility
-    const scrollTopBtn = document.getElementById('scroll-top-btn');
-    const whatsappFab = document.getElementById('whatsapp-fab');
-    const heroSection = document.getElementById('hero');
-
-    window.addEventListener('scroll', () => {
-        const heroHeight = heroSection ? heroSection.offsetHeight : window.innerHeight;
-        const pastHero = window.scrollY > heroHeight * 0.85;
-
-        // Scroll-to-top: show after 300px
-        if (scrollTopBtn) {
-            if (window.scrollY > 300) {
-                scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
-                scrollTopBtn.classList.add('opacity-100');
-            } else {
-                scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
-                scrollTopBtn.classList.remove('opacity-100');
-            }
-        }
-
-        // WhatsApp FAB: show only after hero is scrolled past
-        if (whatsappFab) {
-            if (pastHero) {
-                whatsappFab.classList.remove('opacity-0', 'pointer-events-none');
-                whatsappFab.classList.add('opacity-100');
-            } else {
-                whatsappFab.classList.add('opacity-0', 'pointer-events-none');
-                whatsappFab.classList.remove('opacity-100');
-            }
-        }
-    }, { passive: true });
-
-    console.log('✅ All features initialized!');
-});
-
-/* ============================================== */
-/* NATIVE SCROLL ANIMATIONS */
-/* Beautiful Apple-like reveals with no library */
-/* ============================================== */
-function setupScrollAnimations() {
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.15
-    };
-
-    const scrollObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('in-view');
-            }
-        });
-    }, observerOptions);
-
-    const revealElements = document.querySelectorAll('.scroll-reveal');
-    revealElements.forEach(el => scrollObserver.observe(el));
-}
-
-/* ============================================== */
-/* UTILITY FUNCTIONS */
-/* Extra helpful functions you can use */
-/* ============================================== */
-
-/**
- * Format price in Sri Lankan Rupees
- * @param {number} amount - The price amount
- * @returns {string} Formatted price (e.g., "Rs. 3,500")
- */
-function formatPrice(amount) {
-    return `Rs. ${amount.toLocaleString('en-LK')}`;
-}
-
-/**
- * Validate phone number (Sri Lankan format)
- * @param {string} phone - Phone number to validate
- * @returns {boolean} True if valid, false otherwise
- */
-function isValidPhoneNumber(phone) {
-    // Sri Lankan phone numbers: +94 followed by 9 digits
-    const regex = /^(\+94|0)?[0-9]{9}$/;
-    return regex.test(phone.replace(/\s/g, ''));
-}
-
-/**
- * Get cake by ID
- * @param {number} id - Cake ID
- * @returns {object|null} Cake object or null if not found
- */
-function getCakeById(id) {
-    return CAKES.find(cake => cake.id === id) || null;
-}
-
-/**
- * Filter cakes by price range
- * @param {number} minPrice - Minimum price
- * @param {number} maxPrice - Maximum price
- * @returns {array} Array of cakes within price range
- */
-function filterCakesByPrice(minPrice, maxPrice) {
-    return CAKES.filter(cake => {
-        // Extract number from price string (e.g., "Rs. 3,500" -> 3500)
-        const price = parseInt(cake.price.replace(/[^0-9]/g, ''));
-        return price >= minPrice && price <= maxPrice;
-    });
-}
-
-/* ============================================== */
-/* CONSOLE TIPS */
-/* Helpful messages for developers */
-/* ============================================== */
-console.log('%c🎂 Sweet Delights Cake Shop', 'font-size: 20px; font-weight: bold; color: #d4a574;');
-console.log('1. Deployed by skywalker.prod');
-
-
-/* ============================================== */
-/* GLOBAL EXPORTS FOR ES MODULE */
-/* Expose functions to window so they can be called from HTML */
-/* ============================================== */
+// The Handlebars partials invoke these from the order and close buttons.
 window.openModal = openModal;
 window.closeModal = closeModal;
 
-/**
- * Open order modal and pre-select a specific cake
- * @param {string} cakeName - Name of the cake to select
- */
-window.openOrderModalWithCake = function (cakeName) {
-    // Open the modal
-    openModal('orderModal');
-
-    // Find the select element and set its value
-    const cakeSelect = document.querySelector('#orderForm select[name="cake"]');
-    if (cakeSelect) {
-        cakeSelect.value = cakeName;
-    }
-};
-
-/**
- * Toggle the mobile navigation dropdown menu
- */
-window.toggleMobileMenu = function () {
-    const menu = document.getElementById('mobile-menu');
-    const icon = document.getElementById('mobile-menu-icon');
-
-    // Check if menu is currently open
-    const isOpen = !menu.classList.contains('hidden') && !menu.classList.contains('opacity-0');
-
-    if (isOpen) {
-        // Close menu
-        menu.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
-        menu.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
-
-        // Wait for animation to finish before truly hiding it (for accessibility)
-        setTimeout(() => {
-            menu.classList.remove('flex');
-            menu.classList.add('hidden');
-        }, 300);
-
-        // Change icon back to hamburger
-        icon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
-    } else {
-        // Open menu
-        menu.classList.remove('hidden');
-        menu.classList.add('flex');
-
-        // Use a tiny timeout to allow display:flex to apply before animating opacity/transform
-        setTimeout(() => {
-            menu.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
-            menu.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
-        }, 10);
-
-        // Change icon to X (close)
-        icon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
-    }
-};
-// Cursor Glow Logic
-document.addEventListener('DOMContentLoaded', () => {
-    const cursorGlow = document.getElementById('cursor-glow');
-    if (cursorGlow) {
-        window.addEventListener('mousemove', (e) => {
-            requestAnimationFrame(() => {
-                cursorGlow.style.transform = `translate(${e.clientX - 300}px, ${e.clientY - 300}px)`;
-            });
-        });
-    }
-});
+renderCakes();
+setupShowcase();
+setupNavigation();
+setupOrderForm();
+setupCustomForm();
+setupDateValidation();
+setupAfterword();
+initAnimations();

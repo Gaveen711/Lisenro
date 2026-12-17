@@ -1,190 +1,91 @@
-<!-- ============================================== -->
-<!-- MODALS (Popup Forms) -->
-<!-- ============================================== -->
-
-<!-- ORDER MODAL -->
-<div id="orderModal" class="modal-overlay fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-5">
-  <div class="modal-content bg-[#111] border border-white/10 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto modal-scroll"
-    onclick="event.stopPropagation()">
-    <div class="p-8 lg:p-10">
-      <!-- Modal Header -->
-      <div class="flex justify-between items-center mb-8">
-        <h3 class="text-3xl font-semibold text-white">Order Your Cake</h3>
-        <!-- Close button -->
-        <button onclick="closeModal('orderModal')" class="text-zinc-400 hover:text-white"
-          aria-label="Close modal">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- ORDER FORM -->
-      <form id="orderForm" class="space-y-5">
-        <!-- Customer Name -->
-        <div>
-          <label class="block text-white font-semibold mb-2">Your Name *</label>
-          <input type="text" name="name" required
-            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
-        </div>
-
-        <!-- Customer Email -->
-        <div>
-          <label class="block text-white font-semibold mb-2">Email *</label>
-          <input type="email" name="email" required
-            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
-        </div>
-
-        <!-- Customer Phone -->
-        <div>
-          <label class="block text-white font-semibold mb-2">Phone Number *</label>
-          <input type="tel" name="phone" required
-            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
-        </div>
-
-        <!-- Cake Selection - filled by JavaScript -->
-        <div>
-          <label class="block text-white font-semibold mb-2">Select Cake *</label>
-          <select name="cake" required
-            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
-            <option value="">Choose a cake...</option>
-            <!-- Options added by JavaScript -->
-          </select>
-        </div>
-
-        <!-- Size Selection -->
-        <div>
-          <label class="block text-white font-semibold mb-2">Size *</label>
-          <select name="size" required
-            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
-            <option value="">Select size...</option>
-            <option value="6 inch">6 inch</option>
-            <option value="8 inch">8 inch</option>
-            <option value="10 inch">10 inch</option>
-          </select>
-        </div>
-
-        <!-- Delivery Date -->
-        <div>
-          <label class="block text-white font-semibold mb-2">Delivery Date *</label>
-          <input type="date" name="deliveryDate" required
-            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
-        </div>
-
-        <!-- Special Requests -->
-        <div>
-          <label class="block text-white font-semibold mb-2">Special Requests</label>
-          <textarea name="message" rows="4" placeholder="Any special decorations, allergies, or requests..."
-            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none"></textarea>
-        </div>
-
-        <!-- Submit Button -->
-        <button type="submit"
-          class="w-full btn-primary w-full">
-          Send Order via Whatsapp
-        </button>
-      </form>
-    </div>
+<dialog id="orderModal" class="cake-dialog" aria-labelledby="order-title">
+  <div class="order-slip">
+    <header>
+      <h2 id="order-title">Order your cake</h2>
+      <button type="button" class="slip-close" onclick="closeModal('orderModal')" aria-label="Close order form">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M5 5l14 14M5 19 19 5" />
+        </svg>
+      </button>
+    </header>
+    <form id="orderForm">
+      <p class="slip-wide">Fields marked * are required.</p>
+      <label class="slip-wide" for="order-name">Your name *
+        <input id="order-name" type="text" name="name" autocomplete="name" required>
+      </label>
+      <label for="order-email">Email *
+        <input id="order-email" type="email" name="email" autocomplete="email" required>
+      </label>
+      <label for="order-phone">Phone number *
+        <input id="order-phone" type="tel" name="phone" autocomplete="tel" required>
+      </label>
+      <label class="slip-wide" for="order-cake">Select cake *
+        <select id="order-cake" name="cake" required>
+          <option value="">Choose a cake...</option>
+        </select>
+      </label>
+      <label for="order-size">Size *
+        <select id="order-size" name="size" required>
+          <option value="">Select size...</option>
+          <option value="6 inch">6 inch</option>
+          <option value="8 inch">8 inch</option>
+          <option value="10 inch">10 inch</option>
+        </select>
+      </label>
+      <label for="order-date">Delivery date *
+        <input id="order-date" type="date" name="deliveryDate" required>
+      </label>
+      <label class="slip-wide" for="order-message">Special requests
+        <textarea id="order-message" name="message" rows="2" placeholder="Decorations, allergies or other requests"></textarea>
+      </label>
+      <button type="submit" class="slip-wide slip-submit">Continue to WhatsApp</button>
+    </form>
   </div>
-</div>
+</dialog>
 
-<!-- CUSTOM CAKE REQUEST MODAL -->
-<div id="customModal" class="modal-overlay fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-5">
-  <div class="modal-content bg-[#111] border border-white/10 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto modal-scroll"
-    onclick="event.stopPropagation()">
-    <div class="p-8 lg:p-10">
-      <!-- Modal Header -->
-      <div class="flex justify-between items-center mb-8">
-        <h3 class="text-3xl font-semibold text-white">Custom Cake Request</h3>
-        <!-- Close button -->
-        <button onclick="closeModal('customModal')" class="text-zinc-400 hover:text-white"
-          aria-label="Close modal">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- CUSTOM CAKE FORM -->
-      <form id="customForm" class="space-y-5">
-        <!-- Customer Name -->
-        <div>
-          <label class="block text-white font-semibold mb-2">Your Name *</label>
-          <input type="text" name="name" required
-            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
-        </div>
-
-        <!-- Customer Email -->
-        <div>
-          <label class="block text-white font-semibold mb-2">Email *</label>
-          <input type="email" name="email" required
-            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
-        </div>
-
-        <!-- Customer Phone -->
-        <div>
-          <label class="block text-white font-semibold mb-2">Phone Number *</label>
-          <input type="tel" name="phone" required
-            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
-        </div>
-
-        <!-- Occasion -->
-        <div>
-          <label class="block text-white font-semibold mb-2">Occasion *</label>
-          <input type="text" name="occasion" required placeholder="e.g., Birthday, Wedding, Anniversary"
-            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
-        </div>
-
-        <!-- Preferred Flavor -->
-        <div>
-          <label class="block text-white font-semibold mb-2">Preferred Flavor</label>
-          <input type="text" name="flavor" placeholder="e.g., Chocolate, Vanilla, Mixed"
-            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
-        </div>
-
-        <!-- Size and Servings (2 columns on desktop) -->
-        <div class="grid md:grid-cols-2 gap-5">
-          <div>
-            <label class="block text-white font-semibold mb-2">Approximate Size</label>
-            <input type="text" name="size" placeholder="e.g., 10 inch"
-              class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
-          </div>
-          <div>
-            <label class="block text-white font-semibold mb-2">Servings</label>
-            <input type="text" name="servings" placeholder="e.g., 30 people"
-              class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
-          </div>
-        </div>
-
-        <!-- Budget -->
-        <div>
-          <label class="block text-white font-semibold mb-2">Budget Range</label>
-          <input type="text" name="budget" placeholder="e.g., Rs. 5,000 - 7,000"
-            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
-        </div>
-
-        <!-- Delivery Date -->
-        <div>
-          <label class="block text-white font-semibold mb-2">Delivery Date *</label>
-          <input type="date" name="deliveryDate" required
-            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none">
-        </div>
-
-        <!-- Vision Description -->
-        <div>
-          <label class="block text-white font-semibold mb-2">Describe Your Vision *</label>
-          <textarea name="description" required rows="5"
-            placeholder="Tell us about colors, themes, decorations, specific design elements you'd like..."
-            class="w-full px-4 py-3 border-2 border-zinc-800 bg-[#1a1a1a] text-white rounded-lg focus:border-amber-500 focus:outline-none"></textarea>
-        </div>
-
-        <!-- Submit Button -->
-        <button type="submit"
-          class="w-full btn-primary w-full">
-          Submit Custom Request
-        </button>
-      </form>
-    </div>
+<dialog id="customModal" class="cake-dialog" aria-labelledby="custom-title">
+  <div class="order-slip">
+    <header>
+      <h2 id="custom-title">Custom cake request</h2>
+      <button type="button" class="slip-close" onclick="closeModal('customModal')" aria-label="Close custom cake form">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M5 5l14 14M5 19 19 5" />
+        </svg>
+      </button>
+    </header>
+    <form id="customForm">
+      <p class="slip-wide">Fields marked * are required.</p>
+      <label class="slip-wide" for="custom-name">Your name *
+        <input id="custom-name" type="text" name="name" autocomplete="name" required>
+      </label>
+      <label for="custom-email">Email *
+        <input id="custom-email" type="email" name="email" autocomplete="email" required>
+      </label>
+      <label for="custom-phone">Phone number *
+        <input id="custom-phone" type="tel" name="phone" autocomplete="tel" required>
+      </label>
+      <label for="custom-occasion">Occasion *
+        <input id="custom-occasion" type="text" name="occasion" placeholder="Birthday, wedding…" required>
+      </label>
+      <label for="custom-flavor">Preferred flavor
+        <input id="custom-flavor" type="text" name="flavor" placeholder="Chocolate, vanilla…">
+      </label>
+      <label for="custom-size">Approximate size
+        <input id="custom-size" type="text" name="size" placeholder="e.g. 10 inch">
+      </label>
+      <label for="custom-servings">Servings
+        <input id="custom-servings" type="text" name="servings" placeholder="e.g. 30 people">
+      </label>
+      <label for="custom-budget">Budget range
+        <input id="custom-budget" type="text" name="budget" placeholder="e.g. Rs. 5,000 – 7,000">
+      </label>
+      <label for="custom-date">Delivery date *
+        <input id="custom-date" type="date" name="deliveryDate" required>
+      </label>
+      <label class="slip-wide" for="custom-description">Describe your cake *
+        <textarea id="custom-description" name="description" required rows="3" placeholder="Tell us about the colors, theme and decorations you have in mind."></textarea>
+      </label>
+      <button type="submit" class="slip-wide slip-submit">Continue to WhatsApp</button>
+    </form>
   </div>
-</div>
-
+</dialog>

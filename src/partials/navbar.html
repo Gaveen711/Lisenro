@@ -1,37 +1,25 @@
-<!-- ============================================== -->
-<!-- NAVIGATION BAR (Floating & Vanishing) -->
-<!-- ============================================== -->
-<nav class="absolute top-0 left-0 w-full z-50 bg-transparent">
-  <div class="container mx-auto px-6 lg:px-12 py-5 flex justify-between items-center relative z-20 bg-transparent">
-    <!-- LOGO / BUSINESS NAME -->
-    <h1 class="text-3xl font-bold text-white tracking-widest">Lisenro</h1>
-
-    <!-- DESKTOP NAVIGATION LINKS -->
-    <div class="hidden md:flex gap-10">
-      <a href="#cakes"
-        class="text-zinc-300 text-sm uppercase tracking-widest font-medium hover:text-amber-400 hover:[text-shadow:0_0_15px_rgba(245,158,11,0.8)] transition-all duration-300">Our
-        Cakes</a>
-      <a href="#contact"
-        class="text-zinc-300 text-sm uppercase tracking-widest font-medium hover:text-amber-400 hover:[text-shadow:0_0_15px_rgba(245,158,11,0.8)] transition-all duration-300">Contact</a>
-    </div>
-
-    <!-- MOBILE MENU BUTTON -->
-    <button onclick="toggleMobileMenu()"
-      class="md:hidden text-white focus:outline-none hover:text-amber-400 transition-colors" aria-label="Toggle Menu">
-      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <!-- Hamburger Icon -->
-        <path id="mobile-menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-          d="M4 6h16M4 12h16M4 18h16"></path>
-      </svg>
-    </button>
-  </div>
-
-  <!-- FULL-WIDTH MOBILE DROPDOWN (Dark Theme) -->
-  <div id="mobile-menu"
-    class="absolute top-full left-0 w-full bg-[#0a0a0a] shadow-2xl border-b border-white/10 flex-col items-center py-10 gap-8 transition-all duration-300 origin-top transform -translate-y-full opacity-0 pointer-events-none -z-10 hidden">
-    <a href="#cakes" onclick="toggleMobileMenu()"
-      class="text-2xl text-zinc-200 tracking-wider hover:text-amber-400 hover:[text-shadow:0_0_15px_rgba(245,158,11,0.8)] transition-all duration-300">Our Cakes</a>
-    <a href="#contact" onclick="toggleMobileMenu()"
-      class="text-2xl text-zinc-200 tracking-wider hover:text-amber-400 hover:[text-shadow:0_0_15px_rgba(245,158,11,0.8)] transition-all duration-300">Contact</a>
-  </div>
-</nav>
+<header class="masthead">
+  <a class="wordmark" href="#hero" aria-label="Lisenro home"><img src="/mark.svg" width="44" height="46" alt="">Lisenro</a>
+  <nav class="desktop-nav" aria-label="Main">
+    <a href="#cakes">Our Cakes</a>
+    <a href="#trust">Our Craft</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="order-now" type="button" onclick="openModal('orderModal')">
+    <svg width="20" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 7.5h16l1 13.2a1 1 0 0 1-1 1.1H4a1 1 0 0 1-1-1.1zM8 10V6a4 4 0 0 1 8 0v4"/>
+    </svg>
+    Order Now
+  </button>
+  <button type="button" class="menu-toggle" aria-label="Open menu" aria-haspopup="dialog" aria-controls="mobile-menu"></button>
+</header>
+<dialog id="mobile-menu" aria-label="Navigation">
+    <button class="menu-toggle" aria-label="Close menu" type="button"></button>
+    <nav aria-label="Mobile">
+      <a href="#cakes">Our Cakes</a>
+      <a href="#trust">Our Craft</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+</dialog>
