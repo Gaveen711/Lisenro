@@ -188,7 +188,7 @@ function setupShowcase() {
     const photos = [...stage.querySelectorAll('[data-cake]')];
     const order = hero.querySelector('.featured-order');
     const [prev, next] = hero.querySelectorAll('.directions button');
-    const slides = CAKES;
+    const slides = CAKES.slice(0, 3);
     const existingPhotos = new Map(photos.map(photo => [Number(photo.dataset.cake), photo]));
     for (const [index, cake] of slides.entries()) {
         let photo = existingPhotos.get(cake.id);
